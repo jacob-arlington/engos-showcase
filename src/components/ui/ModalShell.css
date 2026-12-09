@@ -1,0 +1,430 @@
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.dm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 10, 25, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: dmFadeIn 0.2s ease;
+}
+
+@keyframes dmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dm-shell {
+  background: rgba(14, 24, 49, 0.98);
+  border: 1px solid rgba(111, 135, 204, 0.14);
+  border-radius: 16px;
+  width: 840px;
+  max-width: calc(100vw - 32px);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  animation: dmSlideUp 0.25s ease;
+  overflow: hidden;
+}
+
+@keyframes dmSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.1);
+  flex-shrink: 0;
+}
+
+.dm-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dm-head-icon {
+  color: var(--blue);
+}
+
+.dm-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.dm-close:hover {
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.1);
+}
+
+.dm-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px 0;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.08);
+  flex-shrink: 0;
+}
+
+.dm-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.dm-tabs button:hover {
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.06);
+}
+
+.dm-tabs button.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: rgba(111, 146, 255, 0.08);
+}
+
+.dm-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.dm-body:hover {
+  scrollbar-color: rgba(111, 135, 204, 0.25) transparent;
+}
+
+.dm-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dm-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dm-body::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.dm-body:hover::-webkit-scrollbar-thumb {
+  background: rgba(111, 135, 204, 0.25);
+}
+
+.dm-body:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(111, 135, 204, 0.45);
+}
+
+/* Override global .low-btn padding:0 inside modals */
+.dm-body .low-btn {
+  padding: 0 12px;
+}
+
+/* === Shared Content Styles === */
+.dm-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dm-stat {
+  background: rgba(111, 135, 204, 0.06);
+  border: 1px solid rgba(111, 135, 204, 0.08);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.dm-stat-label {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.dm-stat-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dm-stat-sub {
+  font-size: 0.6875rem;
+  color: var(--muted-2);
+  margin-top: 4px;
+}
+
+.dm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.dm-table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.1);
+}
+
+.dm-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.06);
+  color: var(--text);
+}
+
+.dm-table tr:hover td {
+  background: rgba(111, 135, 204, 0.04);
+}
+
+.dm-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.dm-pill.green {
+  background: rgba(108, 180, 140, 0.12);
+  color: var(--green);
+}
+
+.dm-pill.red {
+  background: rgba(229, 108, 115, 0.12);
+  color: var(--red);
+}
+
+.dm-pill.amber {
+  background: rgba(211, 163, 79, 0.12);
+  color: var(--amber);
+}
+
+.dm-pill.blue {
+  background: rgba(111, 146, 255, 0.12);
+  color: var(--blue);
+}
+
+.dm-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dm-card {
+  background: rgba(111, 135, 204, 0.05);
+  border: 1px solid rgba(111, 135, 204, 0.08);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.dm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.dm-card-title {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.dm-card-sub {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.dm-progress {
+  height: 6px;
+  background: rgba(111, 135, 204, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.dm-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.dm-filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.dm-filter-bar button {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(111, 135, 204, 0.1);
+  background: none;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.dm-filter-bar button:hover {
+  border-color: rgba(111, 135, 204, 0.2);
+  color: var(--text);
+}
+
+.dm-filter-bar button.active {
+  background: rgba(111, 146, 255, 0.1);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.dm-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.dm-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 16px 0 10px;
+}
+
+.dm-line-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.06);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.dm-line-item:last-child {
+  border-bottom: none;
+}
+
+.dm-line-item span:last-child {
+  color: var(--muted);
+}
+
+/* Text input */
+.dm-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(111, 135, 204, 0.15);
+  background: rgba(11, 18, 38, 0.6);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+
+.dm-input::placeholder {
+  color: rgba(74, 106, 170, 0.5);
+}
+
+.dm-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(111, 146, 255, 0.12);
+}
+
+/* Light mode */
+html[data-theme="light"] .dm-shell {
+  background: linear-gradient(180deg, #ffffff, #fafbff);
+  border-color: rgba(90, 110, 190, 0.12);
+}
+
+html[data-theme="light"] .dm-head {
+  border-bottom-color: rgba(90, 110, 190, 0.1);
+}
+
+html[data-theme="light"] .dm-tabs {
+  border-bottom-color: rgba(90, 110, 190, 0.08);
+}
+
+html[data-theme="light"] .dm-tabs button.active {
+  background: rgba(70, 110, 220, 0.08);
+}
+
+html[data-theme="light"] .dm-stat {
+  background: rgba(90, 110, 190, 0.04);
+  border-color: rgba(90, 110, 190, 0.08);
+}
+
+html[data-theme="light"] .dm-card {
+  background: rgba(90, 110, 190, 0.03);
+  border-color: rgba(90, 110, 190, 0.08);
+}
+
+html[data-theme="light"] .dm-input {
+  background: #f5f7fc;
+  border-color: rgba(90, 110, 190, 0.15);
+  color: #1a2240;
+}
+
+html[data-theme="light"] .dm-input::placeholder {
+  color: rgba(60, 80, 150, 0.45);
+}
+
+html[data-theme="light"] .dm-input:focus {
+  border-color: #4a7ae8;
+  box-shadow: 0 0 0 3px rgba(70, 110, 220, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .dm-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Override global .btn/.primary/.ghost/.low-btn padding:0 reset for modal buttons */
+.dm-shell .low-btn {
+  padding: 5px 12px;
+}

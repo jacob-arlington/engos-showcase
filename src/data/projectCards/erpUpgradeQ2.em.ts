@@ -1,0 +1,248 @@
+import type { ProjectCardSet } from '../../types';
+
+const erpUpgradeQ2EMCards: ProjectCardSet = {
+  projectName: 'ERP Upgrade Q2',
+  sections: [
+    {
+      id: 'em-erp-team-performance',
+      title: 'Team & Sprint Health — ERP Upgrade Q2',
+      cards: [
+        {
+          id: 'em-erp-velocity',
+          title: 'Velocity Trends',
+          subtitle: 'Story points delivered · ERP squad',
+          icon: 'TrendingUp',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '6.5', label: 'pts/day', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Platform squad', value: '6.5 pts' },
+            { label: 'vs last sprint', value: '-10% ↓' },
+          ],
+          statusLine: 'ERP Upgrade velocity declining — Sprint 11 behind schedule',
+          actions: [
+            { label: 'Velocity Report', icon: 'BarChart3' },
+            { label: 'Squad Breakdown', icon: 'Users' },
+          ],
+        },
+        {
+          id: 'em-erp-squad-capacity',
+          title: 'Squad Capacity',
+          subtitle: 'This sprint · ERP allocation',
+          icon: 'Users',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '82%', label: 'capacity' },
+          extraRows: [
+            { label: 'Platform squad', value: '82%' },
+            { label: 'On leave', value: '1 engineer' },
+          ],
+          statusLine: 'ERP capacity at 82% — 1 engineer on leave',
+          actions: [
+            { label: 'Manage Allocation', icon: 'SlidersHorizontal' },
+            { label: 'Capacity Plan', icon: 'Calendar' },
+          ],
+        },
+        {
+          id: 'em-erp-sprint-health',
+          title: 'Sprint Health',
+          subtitle: 'ERP Upgrade Sprint 11',
+          icon: 'Activity',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: 'Behind', label: '1/3 stories', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Stories completed', value: '1' },
+            { label: 'In progress', value: '1' },
+            { label: 'Blocked', value: '1' },
+            { label: 'Carry-over risk', value: 'Medium' },
+          ],
+          statusLine: 'ERP Sprint 11 behind — 1 story blocked, 1 in progress',
+          highlightBox: { text: '⚠ Sprint 11 behind schedule — only 1/3 stories completed, dependency issue identified', color: 'amber' },
+          actions: [
+            { label: 'Sprint Board', icon: 'LayoutDashboard' },
+            { label: 'Resolve Blockers', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'em-erp-blockers',
+          title: 'Active Blockers',
+          subtitle: 'ERP Upgrade impediments',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '1', label: 'blocker', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Security CVE', value: 'ENG-4419 — unresolved' },
+          ],
+          statusLine: 'Security CVE blocker requires manager attention',
+          actions: [
+            { label: 'Blocker Board', icon: 'Eye' },
+            { label: 'Escalate', icon: 'ArrowUpRight' },
+          ],
+        },
+        {
+          id: 'em-erp-ai-cost',
+          title: 'AI Cost Centre',
+          subtitle: 'ERP Upgrade monthly budget burn',
+          icon: 'DollarSign',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '$2.6k', label: 'of $3k/mo', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Claude', value: '$1.7k (57%)' },
+            { label: 'GPT-4o', value: '$0.9k (30%)' },
+            { label: 'Budget used', value: '87%' },
+          ],
+          statusLine: 'ERP AI spend at 87% — approaching cap, monitor closely',
+          actions: [
+            { label: 'View Budget', icon: 'BarChart3' },
+            { label: 'Optimise', icon: 'SlidersHorizontal' },
+          ],
+        },
+        {
+          id: 'em-erp-team-allocation',
+          title: 'Engineer Allocation',
+          subtitle: 'Stories per engineer · ERP',
+          icon: 'GitMerge',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '2', label: 'engineers active' },
+          extraRows: [
+            { label: 'Avg stories/engineer', value: '1.0' },
+            { label: 'Overloaded (>3 stories)', value: '0' },
+            { label: 'Underallocated (<1)', value: '0' },
+          ],
+          statusLine: 'ERP allocation adequate — 1 engineer on leave',
+          actions: [
+            { label: 'Rebalance', icon: 'SlidersHorizontal' },
+            { label: 'View Roster', icon: 'Users' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'em-erp-quality-delivery',
+      title: 'Quality & Delivery — ERP Upgrade Q2',
+      cards: [
+        {
+          id: 'em-erp-quality-trends',
+          title: 'Quality Trends',
+          subtitle: 'LLM-as-Judge · ERP completeness',
+          icon: 'TrendingUp',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '81%', label: 'completeness' },
+          extraRows: [
+            { label: 'LLM-as-Judge score', value: '4.2/5.0' },
+            { label: 'TC gen approval rate', value: '70%' },
+            { label: '7d trend', value: '→ Stable' },
+          ],
+          statusLine: 'ERP quality stable but below portfolio average',
+          actions: [
+            { label: 'View Rubric', icon: 'ScrollText' },
+            { label: 'Run Judge Batch', icon: 'Play' },
+          ],
+        },
+        {
+          id: 'em-erp-delivery-status',
+          title: 'Delivery Status',
+          subtitle: 'ERP sprint & release health',
+          icon: 'CheckSquare',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: 'Behind', label: 'Sprint 11', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Sprint 11', value: '1/3 stories' },
+            { label: 'Release v4.2.0', value: 'Planning' },
+            { label: 'SLO compliance', value: '98.8%' },
+          ],
+          statusLine: 'ERP Sprint 11 behind — SLO below 99% target',
+          actions: [
+            { label: 'Release Board', icon: 'LayoutDashboard' },
+            { label: 'Impact Analysis', icon: 'Share2' },
+          ],
+        },
+        {
+          id: 'em-erp-value-roi',
+          title: 'Value Realization',
+          subtitle: 'ERP Upgrade engineering ROI',
+          icon: 'DollarSign',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '2.5×', label: 'engineering ROI', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Hours saved (MTD)', value: '140 hrs' },
+            { label: 'TTVR', value: '3 hours' },
+            { label: 'RI Chat adoption', value: '42% new stories' },
+          ],
+          statusLine: 'ERP ROI below target — RI adoption lagging at 42%',
+          actions: [
+            { label: 'ROI Report', icon: 'BarChart3' },
+            { label: 'Export', icon: 'Download' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'em-erp-orchestration',
+      title: 'Orchestration & Automation — ERP Upgrade Q2',
+      cards: [
+        {
+          id: 'em-erp-workflow-automation',
+          title: 'Workflow Automation',
+          subtitle: 'ERP cross-module triggers',
+          icon: 'Zap',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '3', label: 'active triggers' },
+          extraRows: [
+            { label: 'Req Approved → Test Gen', value: 'On' },
+            { label: 'PR Merge → Deploy Staging', value: 'Off' },
+            { label: 'SLO Breach → Rollback', value: 'On' },
+          ],
+          statusLine: 'PR Merge → Deploy Staging trigger disabled — needs review',
+          actions: [
+            { label: 'View Logs', icon: 'ScrollText' },
+            { label: 'Add Trigger', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'em-erp-dependency-map',
+          title: 'Dependency Map',
+          subtitle: 'ERP internal dependencies',
+          icon: 'Share2',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '1', label: 'conflict', color: 'var(--amber)' },
+          description: 'Security CVE ENG-4419 blocking deployment pipeline.',
+          statusLine: '1 dependency conflict — security CVE unresolved',
+          actions: [
+            { label: 'Explore Map', icon: 'Network' },
+            { label: 'Impact Analysis', icon: 'Activity' },
+          ],
+        },
+        {
+          id: 'em-erp-sprint-orchestration',
+          title: 'Sprint Orchestration',
+          subtitle: 'ERP cross-module tracking',
+          icon: 'RefreshCw',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '1', label: 'active sprint' },
+          extraRows: [
+            { label: 'Sprint 11', value: '33% complete' },
+            { label: 'Stories tracked', value: '3' },
+          ],
+          statusLine: 'ERP Sprint 11 tracking — 33% complete, behind schedule',
+          actions: [
+            { label: 'View Sprint', icon: 'Eye' },
+            { label: 'Create Sprint', icon: 'Plus' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default erpUpgradeQ2EMCards;

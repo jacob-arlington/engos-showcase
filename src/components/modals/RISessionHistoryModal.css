@@ -1,0 +1,10 @@
+.ri-history-dialog table{width:100%;border-collapse:collapse;font-size:.85rem;display:block;overflow:auto;max-height:42vh}
+.ri-history-dialog th,.ri-history-dialog td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--border);overflow-wrap:anywhere;min-width:100px}
+.ri-history-dialog th:first-child{min-width:180px}
+.ri-history-dialog nav{display:flex;gap:8px;flex-wrap:wrap}
+.ri-history-dialog button{padding:8px 12px}
+.ri-history-dialog dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,2fr);gap:12px}
+.ri-history-dialog dd{margin:0}
+.ri-history-dialog label{display:block;margin:16px 0}
+.ri-history-dialog select{margin-left:12px}
+.ri-history-dialog li{padding:8px;overflow-wrap:anywhere}

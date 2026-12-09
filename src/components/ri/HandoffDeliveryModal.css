@@ -1,0 +1,755 @@
+/* === Handoff & Delivery Modal === */
+.hdm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 10, 25, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: hdmFadeIn 0.2s ease;
+}
+
+@keyframes hdmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hdm-shell {
+  background: rgba(14, 24, 49, 0.98);
+  border: 1px solid rgba(111, 135, 204, 0.14);
+  border-radius: 16px;
+  width: 840px;
+  max-width: calc(100vw - 32px);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  animation: hdmSlideUp 0.25s ease;
+  overflow: hidden;
+}
+
+@keyframes hdmSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.hdm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.1);
+  flex-shrink: 0;
+}
+
+.hdm-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hdm-head-icon {
+  color: var(--blue);
+}
+
+.hdm-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.hdm-close:hover {
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.1);
+}
+
+/* Tabs */
+.hdm-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px 0;
+  border-bottom: 1px solid rgba(111, 135, 204, 0.08);
+  flex-shrink: 0;
+}
+
+.hdm-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.hdm-tabs button:hover {
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.06);
+}
+
+.hdm-tabs button.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: rgba(111, 146, 255, 0.08);
+}
+
+/* Body */
+.hdm-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+}
+
+/* Stats Row */
+.hdm-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hdm-stat {
+  background: rgba(18, 28, 54, 0.95);
+  border: 1px solid rgba(111, 135, 204, 0.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hdm-stat-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hdm-stat-lbl {
+  font-size: 0.625rem;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Filters */
+.hdm-filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hdm-filters button {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(111, 135, 204, 0.14);
+  background: rgba(18, 28, 54, 0.95);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.hdm-filters button:hover {
+  border-color: rgba(111, 135, 204, 0.25);
+  color: var(--text);
+}
+
+.hdm-filters button.active {
+  background: rgba(111, 146, 255, 0.12);
+  border-color: rgba(111, 146, 255, 0.3);
+  color: var(--blue);
+}
+
+.hdm-clean-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(229, 108, 115, 0.25);
+  background: rgba(229, 108, 115, 0.1);
+  color: var(--red);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  margin-left: auto;
+}
+
+.hdm-clean-btn:hover {
+  background: rgba(229, 108, 115, 0.18);
+}
+
+/* Signal Cards */
+.hdm-signal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hdm-signal-card {
+  background: rgba(18, 28, 54, 0.95);
+  border: 1px solid rgba(111, 135, 204, 0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hdm-signal-card.ready {
+  border-left: 3px solid var(--green);
+}
+
+.hdm-signal-card.pending {
+  border-left: 3px solid var(--amber);
+}
+
+.hdm-signal-card.blocked {
+  border-left: 3px solid var(--red);
+}
+
+.hdm-signal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hdm-signal-id {
+  font-size: 0.625rem;
+  color: var(--muted-2);
+  font-weight: 600;
+}
+
+.hdm-signal-title {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: #c8d4f0;
+}
+
+.hdm-signal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.hdm-signal-badge.ready {
+  background: rgba(81, 208, 139, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(81, 208, 139, 0.2);
+}
+
+.hdm-signal-badge.pending {
+  background: rgba(211, 163, 79, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(211, 163, 79, 0.2);
+}
+
+.hdm-signal-badge.blocked {
+  background: rgba(229, 108, 115, 0.12);
+  color: var(--red);
+  border: 1px solid rgba(229, 108, 115, 0.2);
+}
+
+.hdm-signal-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.625rem;
+  color: var(--muted-2);
+}
+
+.hdm-signal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hdm-broadcasted {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.hdm-signal-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(135, 151, 198, 0.12);
+  overflow: hidden;
+}
+
+.hdm-signal-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.hdm-signal-fill.ready {
+  background: linear-gradient(90deg, #4ebd7c, #6de7a0);
+}
+
+.hdm-signal-fill.pending {
+  background: linear-gradient(90deg, #bd8a42, #e3bf74);
+}
+
+.hdm-signal-fill.blocked {
+  background: linear-gradient(90deg, #e56c73, #ff8a92);
+}
+
+.hdm-signal-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(111, 135, 204, 0.08);
+}
+
+.hdm-signal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(111, 135, 204, 0.14);
+  background: rgba(18, 28, 54, 0.95);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.hdm-signal-btn:hover {
+  border-color: rgba(111, 135, 204, 0.25);
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.08);
+}
+
+.hdm-signal-btn.primary {
+  background: rgba(81, 208, 139, 0.12);
+  border-color: rgba(81, 208, 139, 0.25);
+  color: var(--green);
+}
+
+.hdm-signal-btn.primary:hover {
+  background: rgba(81, 208, 139, 0.2);
+}
+
+/* Branch Cards */
+.hdm-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hdm-branch-card {
+  background: rgba(18, 28, 54, 0.95);
+  border: 1px solid rgba(111, 135, 204, 0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hdm-branch-card.active {
+  border-left: 3px solid var(--green);
+}
+
+.hdm-branch-card.stale {
+  border-left: 3px solid var(--amber);
+}
+
+.hdm-branch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hdm-branch-name {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: #c8d4f0;
+  font-family: monospace;
+}
+
+.hdm-branch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.hdm-branch-badge.active {
+  background: rgba(81, 208, 139, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(81, 208, 139, 0.2);
+}
+
+.hdm-branch-badge.stale {
+  background: rgba(211, 163, 79, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(211, 163, 79, 0.2);
+}
+
+.hdm-branch-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.625rem;
+  color: var(--muted-2);
+}
+
+.hdm-branch-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hdm-branch-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(111, 135, 204, 0.08);
+}
+
+.hdm-branch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(111, 135, 204, 0.14);
+  background: rgba(18, 28, 54, 0.95);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.hdm-branch-btn:hover {
+  border-color: rgba(111, 135, 204, 0.25);
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.08);
+}
+
+.hdm-branch-btn.danger {
+  background: rgba(229, 108, 115, 0.1);
+  border-color: rgba(229, 108, 115, 0.2);
+  color: var(--red);
+}
+
+.hdm-branch-btn.danger:hover {
+  background: rgba(229, 108, 115, 0.18);
+}
+
+/* Milestone Cards */
+.hdm-milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hdm-milestone-card {
+  background: rgba(18, 28, 54, 0.95);
+  border: 1px solid rgba(111, 135, 204, 0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hdm-milestone-card.on-track {
+  border-left: 3px solid var(--green);
+}
+
+.hdm-milestone-card.at-risk {
+  border-left: 3px solid var(--amber);
+}
+
+.hdm-milestone-card.blocked {
+  border-left: 3px solid var(--red);
+}
+
+.hdm-milestone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hdm-milestone-name {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: #c8d4f0;
+}
+
+.hdm-milestone-project {
+  font-size: 0.625rem;
+  color: var(--muted-2);
+  margin-top: 2px;
+}
+
+.hdm-milestone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.hdm-milestone-badge.on-track {
+  background: rgba(81, 208, 139, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(81, 208, 139, 0.2);
+}
+
+.hdm-milestone-badge.at-risk {
+  background: rgba(211, 163, 79, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(211, 163, 79, 0.2);
+}
+
+.hdm-milestone-badge.blocked {
+  background: rgba(229, 108, 115, 0.12);
+  color: var(--red);
+  border: 1px solid rgba(229, 108, 115, 0.2);
+}
+
+.hdm-milestone-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hdm-milestone-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(135, 151, 198, 0.12);
+  overflow: hidden;
+}
+
+.hdm-milestone-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.hdm-milestone-fill.on-track {
+  background: linear-gradient(90deg, #4ebd7c, #6de7a0);
+}
+
+.hdm-milestone-fill.at-risk {
+  background: linear-gradient(90deg, #bd8a42, #e3bf74);
+}
+
+.hdm-milestone-fill.blocked {
+  background: linear-gradient(90deg, #e56c73, #ff8a92);
+}
+
+.hdm-milestone-pct {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #c8d4f0;
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: right;
+}
+
+.hdm-milestone-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.625rem;
+  color: var(--muted-2);
+}
+
+.hdm-milestone-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hdm-milestone-blockers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hdm-blocker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(229, 108, 115, 0.06);
+  border: 1px solid rgba(229, 108, 115, 0.12);
+  font-size: 0.6875rem;
+  color: var(--red);
+}
+
+.hdm-milestone-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(111, 135, 204, 0.08);
+}
+
+.hdm-milestone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(111, 135, 204, 0.14);
+  background: rgba(18, 28, 54, 0.95);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.hdm-milestone-btn:hover {
+  border-color: rgba(111, 135, 204, 0.25);
+  color: var(--text);
+  background: rgba(111, 135, 204, 0.08);
+}
+
+.hdm-milestone-btn.primary {
+  background: rgba(81, 208, 139, 0.12);
+  border-color: rgba(81, 208, 139, 0.25);
+  color: var(--green);
+}
+
+.hdm-milestone-btn.primary:hover {
+  background: rgba(81, 208, 139, 0.2);
+}
+
+/* Light mode */
+html[data-theme="light"] .hdm-overlay {
+  background: rgba(200, 210, 240, 0.6);
+}
+
+html[data-theme="light"] .hdm-shell {
+  background: rgba(245, 248, 255, 0.98);
+  border-color: rgba(90, 110, 190, 0.14);
+}
+
+html[data-theme="light"] .hdm-head {
+  border-color: rgba(90, 110, 190, 0.1);
+}
+
+html[data-theme="light"] .hdm-head-left {
+  color: #1a2240;
+}
+
+html[data-theme="light"] .hdm-tabs {
+  border-color: rgba(90, 110, 190, 0.08);
+}
+
+html[data-theme="light"] .hdm-tabs button {
+  color: #6a7a9a;
+}
+
+html[data-theme="light"] .hdm-tabs button:hover {
+  background: rgba(90, 110, 190, 0.06);
+  color: #1a2240;
+}
+
+html[data-theme="light"] .hdm-tabs button.active {
+  background: rgba(60, 100, 220, 0.08);
+  color: #2a5cd0;
+}
+
+html[data-theme="light"] .hdm-stat,
+html[data-theme="light"] .hdm-signal-card,
+html[data-theme="light"] .hdm-branch-card,
+html[data-theme="light"] .hdm-milestone-card,
+html[data-theme="light"] .hdm-filters button,
+html[data-theme="light"] .hdm-signal-btn,
+html[data-theme="light"] .hdm-branch-btn,
+html[data-theme="light"] .hdm-milestone-btn,
+html[data-theme="light"] .hdm-clean-btn {
+  background: #f0f4fc;
+  border-color: rgba(90, 110, 190, 0.12);
+  color: #3a4a7a;
+}
+
+html[data-theme="light"] .hdm-signal-title,
+html[data-theme="light"] .hdm-branch-name,
+html[data-theme="light"] .hdm-milestone-name,
+html[data-theme="light"] .hdm-milestone-pct {
+  color: #1a2240;
+}
+
+html[data-theme="light"] .hdm-close:hover {
+  background: rgba(90, 110, 190, 0.1);
+}
+
+html[data-theme="light"] .hdm-signal-actions,
+html[data-theme="light"] .hdm-branch-actions,
+html[data-theme="light"] .hdm-milestone-actions {
+  border-color: rgba(90, 110, 190, 0.08);
+}
+
+html[data-theme="light"] .hdm-blocker {
+  background: rgba(200, 60, 60, 0.04);
+  border-color: rgba(200, 60, 60, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hdm-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

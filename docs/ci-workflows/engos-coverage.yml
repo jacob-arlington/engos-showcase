@@ -1,0 +1,31 @@
+name: EngOS Coverage
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: [self-hosted, linux, engos-wsl]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Measure tested action and project routing (not the entire app)
+        run: |
+          mkdir -p coverage-output
+          docker run --rm --cap-drop=ALL --security-opt=no-new-privileges --memory=1g --cpus=2 \
+            --user "$(id -u):$(id -g)" -v "$GITHUB_WORKSPACE:/src:ro" -v "$GITHUB_WORKSPACE/coverage-output:/output" \
+            node:24-alpine node --experimental-strip-types --test --experimental-test-coverage \
+            --test-coverage-include=/src/src/utils/normalizeActionKey.ts \
+            --test-coverage-include=/src/src/data/projectMeta.ts \
+            --test-reporter=lcov --test-reporter-destination=/output/lcov.info /src/test-fixtures/coverage/*.test.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engos-coverage-lcov-${{ github.run_id }}-${{ github.run_attempt }}
+          path: coverage-output/lcov.info
+          if-no-files-found: error
+          retention-days: 7

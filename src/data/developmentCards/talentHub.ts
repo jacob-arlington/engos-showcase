@@ -1,0 +1,261 @@
+import type { ProjectCardSet } from '../../types';
+
+export const talentHubDevCards: ProjectCardSet = {
+  projectName: 'SQ Talent Portal',
+  sections: [
+    {
+      id: 'talenthub-governance',
+      title: '🛡️ Governance & Gates',
+      cards: [
+        {
+          id: 'sqtp-gate-status',
+          title: 'Gate Status',
+          subtitle: 'TalentHub governance pipeline',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '94%', label: 'pass rate' },
+          description: '4 gates active. 1 story at gate 4 awaiting final review.',
+          statusLine: 'Avg gate time: 2.9 min',
+          actions: [
+            { label: 'Gate Dashboard', icon: 'LayoutList', onClick: 'ghm-gates' },
+            { label: 'Override Log', icon: 'ScrollText', onClick: 'ghm-audit' },
+          ],
+        },
+        {
+          id: 'sqtp-policy-violations',
+          title: 'Policy Violations',
+          subtitle: 'TalentHub compliance',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'active violations' },
+          description: 'All policies compliant. Regular audits passing.',
+          statusLine: 'Last audit: 2 days ago',
+          actions: [
+            { label: 'Audit Report', icon: 'FileText', onClick: 'gov-reports' },
+            { label: 'Policy Review', icon: 'Eye', onClick: 'gov-review' },
+          ],
+        },
+        {
+          id: 'sqtp-confidence-score',
+          title: 'Confidence Score',
+          subtitle: 'TalentHub story quality',
+          icon: 'TrendingUp',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '96%', label: 'avg confidence' },
+          extraRows: [
+            { label: 'Traceability', value: '98%' },
+            { label: 'Test Coverage', value: '94%' },
+          ],
+          statusLine: '↑ 2% from last sprint',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'gov-reports' },
+            { label: 'Maintain Standards', icon: 'Check', onClick: 'gov-improve' },
+          ],
+        },
+      ],
+    },
+    // Developer tools section (added for Developer role)
+    {
+      id: 'dev-tools',
+      title: '🛠️ Developer Tools',
+      cards: [
+        {
+          id: 'dev-code-health',
+          title: 'Code Health',
+          subtitle: 'Static analysis & quality metrics',
+          icon: 'Wrench',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          description: 'Shows code quality, complexity, duplication, and lint issues.',
+          actions: [
+            { label: 'View Health', icon: 'BarChart2', onClick: 'dev-code-health' },
+          ],
+        },
+        {
+          id: 'dev-security',
+          title: 'Security Findings',
+          subtitle: 'Open CVEs and policy violations',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2', label: 'active issues' },
+          description: 'Shows current security alerts and policy violations.',
+          actions: [
+            { label: 'View Issues', icon: 'AlertTriangle', onClick: 'dev-security' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'talenthub-agent-fleet',
+      title: '🤖 Agent Fleet',
+      cards: [
+        {
+          id: 'sqtp-agent-activity',
+          title: 'Agent Activity',
+          subtitle: 'TalentHub development agents',
+          icon: 'Bot',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '7', label: 'active agents' },
+          description: 'Code review, testing, documentation, and talent matching agents.',
+          statusLine: 'All agents performing optimally',
+          actions: [
+            { label: 'Agent Dashboard', icon: 'Activity', onClick: 'fleet-sessions' },
+            { label: 'Configure', icon: 'Settings', onClick: 'fleet-policies' },
+          ],
+        },
+        {
+          id: 'sqtp-agent-performance',
+          title: 'Agent Performance',
+          subtitle: 'TalentHub agent metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '97%', label: 'success rate' },
+          extraRows: [
+            { label: 'Avg Response', value: '1.8s' },
+            { label: 'Error Rate', value: '0.8%' },
+          ],
+          statusLine: '↑ 1% from last week',
+          actions: [
+            { label: 'Performance Logs', icon: 'FileText', onClick: 'fleet-history' },
+            { label: 'Optimize', icon: 'Zap', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'sqtp-agent-queue',
+          title: 'Agent Queue',
+          subtitle: 'Pending tasks',
+          icon: 'Clock',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '2', label: 'queued tasks' },
+          description: 'Resume processing, skill matching, interview scheduling.',
+          statusLine: 'Avg wait: 12 min',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'fleet-sessions' },
+            { label: 'Prioritize', icon: 'ArrowUp', onClick: 'fleet-manage' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'talenthub-code-delivery',
+      title: '💻 Code & Delivery',
+      cards: [
+        {
+          id: 'sqtp-code-quality',
+          title: 'Code Quality',
+          subtitle: 'TalentHub codebase health',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '1.9' },
+            { label: 'Duplication', value: '2.1%' },
+          ],
+          statusLine: '↑ 0.5 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'cdm-health' },
+            { label: 'Refactor', icon: 'Wrench', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'sqtp-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'TalentHub test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '92%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '96%' },
+            { label: 'Integration', value: '88%' },
+          ],
+          statusLine: 'Target: 90% — exceeded',
+          actions: [
+            { label: 'Coverage Report', icon: 'PieChart', onClick: 'cdm-health' },
+            { label: 'Add Tests', icon: 'Plus', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'sqtp-deployment-status',
+          title: 'Deployment Status',
+          subtitle: 'TalentHub releases',
+          icon: 'Rocket',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'v3.2.1', label: 'live version' },
+          description: 'Last deployment: 4 hours ago. 5 features deployed.',
+          statusLine: 'All systems operational',
+          actions: [
+            { label: 'Deploy History', icon: 'History', onClick: 'cdm-trace' },
+            { label: 'Rollback', icon: 'Undo', onClick: 'cdm-trace' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'talenthub-handoff-delivery',
+      title: '📋 Handoff & Delivery',
+      cards: [
+        {
+          id: 'sqtp-handoff-queue',
+          title: 'Handoff Queue',
+          subtitle: 'Stories ready for delivery',
+          icon: 'Package',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '6', label: 'ready for handoff' },
+          description: '4 features, 2 enhancements completed and tested.',
+          statusLine: 'Avg handoff time: 0.8 days',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'hdm-signals' },
+            { label: 'Deliver', icon: 'Send', onClick: 'hdm-signals' },
+          ],
+        },
+        {
+          id: 'sqtp-delivery-metrics',
+          title: 'Delivery Metrics',
+          subtitle: 'TalentHub delivery performance',
+          icon: 'TrendingUp',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '98%', label: 'on-time delivery' },
+          extraRows: [
+            { label: 'Cycle Time', value: '3.1 days' },
+            { label: 'Throughput', value: '15 stories/week' },
+          ],
+          statusLine: '↑ 3% from last sprint',
+          actions: [
+            { label: 'Metrics Dashboard', icon: 'BarChart3', onClick: 'hdm-milestones' },
+            { label: 'Optimize', icon: 'Target', onClick: 'hdm-unblock' },
+          ],
+        },
+        {
+          id: 'sqtp-feedback-loop',
+          title: 'Feedback Loop',
+          subtitle: 'Post-delivery feedback',
+          icon: 'MessageCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '4.9', label: 'avg rating' },
+          description: '18 feedback items collected. 1 requiring minor adjustment.',
+          statusLine: '↑ 0.1 from last month',
+          actions: [
+            { label: 'View Feedback', icon: 'Eye', onClick: 'hdm-signals' },
+            { label: 'Follow Up', icon: 'Reply', onClick: 'hdm-signals' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default talentHubDevCards;

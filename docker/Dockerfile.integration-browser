@@ -1,0 +1,29 @@
+FROM mcr.microsoft.com/playwright:v1.56.1-noble@sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev
+RUN npm install --prefix /browser --no-audit --no-fund playwright@1.56.1
+COPY src ./src
+COPY public/integration-oauth-complete.* ./public/
+COPY public/session-complete.js ./public/
+COPY backend/app/session-complete.html ./public/
+COPY test-fixtures/integration-browser ./test-fixtures/integration-browser
+COPY scripts/test-integration-browser.mjs ./scripts/
+COPY scripts/audit-rendered-catalog.mjs scripts/test-admin-catalog-parity.mjs ./scripts/
+COPY scripts/rendered-card-contracts*.mjs ./scripts/
+COPY scripts/browser-test-timeout*.mjs ./scripts/
+COPY scripts/test-compressed-request.mjs ./scripts/
+COPY scripts/generate-card-title-catalog.cjs ./scripts/
+COPY backend/app/project_card_metrics.py ./backend/app/project_card_metrics.py
+COPY index.html ./
+COPY tsconfig*.json vite.config.ts ./
+RUN node scripts/generate-card-title-catalog.cjs --check
+RUN node --test scripts/rendered-card-contracts.test.mjs
+RUN node --test scripts/browser-test-timeout.test.mjs
+RUN node --test scripts/test-compressed-request.mjs
+RUN node --experimental-strip-types --test src/components/ui/cardSeedRows.test.mjs src/components/ui/cardChatContext.test.mjs src/components/layout/RIChatPanel.test.mjs src/api/integrationOAuthPopup.test.mjs src/api/integrationSyncState.test.mjs
+RUN npx tsc -b
+RUN npx vite build
+RUN npx vite build --config test-fixtures/integration-browser/vite.config.mjs
+ENV ENGOS_PLAYWRIGHT_MODULE=/browser/node_modules/playwright/index.mjs
+CMD ["node", "--test", "scripts/test-integration-browser.mjs"]

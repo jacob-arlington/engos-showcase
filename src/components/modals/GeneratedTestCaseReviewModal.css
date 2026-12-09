@@ -1,0 +1,41 @@
+.generated-case-review{display:flex;flex-direction:column;gap:11px}
+.generated-case-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:3px}
+.generated-case-review-stats>div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid rgba(124,145,192,.12);border-radius:11px;background:rgba(111,135,204,.035)}
+.generated-case-review-stats span{color:var(--muted-2);font-size:.625rem}
+.generated-case-review-stats strong{color:var(--text);font-size:1rem}
+.generated-case-review-card{padding:13px;border:1px solid rgba(124,145,192,.12);border-radius:14px;background:rgba(111,135,204,.035)}
+.generated-case-review-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.generated-case-review-card-head>div{min-width:0}
+.generated-case-review-card-head strong{color:var(--text);font-size:.76rem;overflow-wrap:anywhere}
+.generated-case-review-source,.generated-case-review-ac,.generated-case-review-expected,.generated-case-review-history,.generated-case-review-footnote{margin-top:6px;color:var(--muted-2);font-size:.66rem;line-height:1.5;overflow-wrap:anywhere}
+.generated-case-review-ac b,.generated-case-review-expected b{color:var(--text)}
+.generated-case-review-card ol{margin:8px 0;padding-left:20px;color:var(--muted-2);font-size:.68rem;line-height:1.6}
+.generated-case-review-assignment{margin-top:7px;color:var(--muted-2);font-size:.64rem;line-height:1.45}
+.generated-case-review-assignment.stale{color:#f2bd70}
+.generated-case-review-assignment-controls{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px}
+.generated-case-review-assignment-controls label{display:flex;flex-direction:column;gap:5px;min-width:min(260px,100%);color:var(--muted-2);font-size:.64rem}
+.generated-case-review-assignment-controls select{min-height:32px;padding:6px 9px;border:1px solid rgba(124,145,192,.16);border-radius:8px;background:rgba(8,15,32,.4);color:var(--text);font:inherit}
+.generated-case-review-assignment-controls select option{background:#111a31;color:var(--text)}
+.generated-case-review-assignment-controls button{min-height:32px}
+.generated-case-review-badge{flex:none;padding:4px 8px;border:1px solid rgba(124,145,192,.18);border-radius:99px;color:var(--muted-2);font-size:.61rem;text-transform:capitalize}
+.generated-case-review-badge.approved{border-color:rgba(83,205,155,.3);color:#69d8aa}
+.generated-case-review-badge.rejected,.generated-case-review-badge.stale{border-color:rgba(245,96,111,.3);color:#ff9aa5}
+.generated-case-review-badge.needs_changes{border-color:rgba(245,173,83,.32);color:#f2bd70}
+.generated-case-review-history{color:#69d8aa}
+.generated-case-review-history.stale{color:#f2bd70}
+.generated-case-review-history p{margin:4px 0 0;color:var(--muted-2)}
+.generated-case-review-comment{display:flex;flex-direction:column;gap:5px;margin-top:9px;color:var(--muted-2);font-size:.66rem}
+.generated-case-review-comment small{font-size:.61rem}
+.generated-case-review-comment textarea{min-height:52px;padding:8px 10px;border:1px solid rgba(124,145,192,.16);border-radius:9px;background:rgba(8,15,32,.4);color:var(--text);font:inherit;line-height:1.45;resize:vertical}
+.generated-case-review-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.generated-case-review-actions button{min-height:32px}
+.generated-case-review-error{display:flex;align-items:flex-start;gap:7px;padding:10px 12px;border:1px solid rgba(245,96,111,.28);border-radius:10px;background:rgba(245,96,111,.08);color:#ff9aa5;font-size:.72rem;line-height:1.45}
+.generated-case-review-empty{display:flex;align-items:center;justify-content:center;gap:8px;padding:25px 16px;color:var(--muted-2);font-size:.72rem;line-height:1.5;text-align:center}
+.generated-case-review-spin{animation:generated-case-review-spin .8s linear infinite}
+.generated-case-review-footnote{padding:6px 2px}
+@keyframes generated-case-review-spin{to{transform:rotate(360deg)}}
+html[data-theme="light"] .generated-case-review-card,html[data-theme="light"] .generated-case-review-stats>div{background:rgba(90,110,190,.025);border-color:rgba(90,110,190,.12)}
+html[data-theme="light"] .generated-case-review-comment textarea{background:rgba(237,241,252,.62);border-color:rgba(90,110,190,.16)}
+html[data-theme="light"] .generated-case-review-assignment-controls select{background:rgba(237,241,252,.62);border-color:rgba(90,110,190,.16)}
+html[data-theme="light"] .generated-case-review-assignment-controls select option{background:#fff;color:#17203b}
+@media(max-width:600px){.generated-case-review-stats{grid-template-columns:1fr}.generated-case-review-card-head{align-items:flex-start}.generated-case-review-actions{flex-direction:column;align-items:stretch}.generated-case-review-actions button{width:100%}.generated-case-review-assignment-controls{align-items:stretch;flex-direction:column}.generated-case-review-assignment-controls label{min-width:0}.generated-case-review-assignment-controls select{width:100%}}

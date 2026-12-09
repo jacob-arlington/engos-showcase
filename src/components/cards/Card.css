@@ -1,0 +1,146 @@
+.card {
+  background: var(--card-bg);
+  border: 1px solid rgba(111,135,204,.09);
+  border-radius: 18px;
+  padding: 16px;
+  min-width: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  position: relative;
+}
+
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 8px 32px rgba(20,40,110,.18);
+  transform: translateY(-2px);
+  z-index: 10;
+}
+
+/* Grid spans */
+.span-3  { grid-column: span 3; }
+.span-4  { grid-column: span 4; }
+.span-6  { grid-column: span 6; }
+.span-8  { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-size: .875rem;
+  color: #d9e3ff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-sub {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.metric-main {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #dde8ff;
+}
+
+.metric-fade { font-size: .6875rem; color: var(--muted-2); }
+.unit { font-size: .875rem; color: var(--muted); margin-left: 2px; }
+
+.line-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(124,145,192,.06);
+  font-size: .6875rem;
+  color: #93a3cc;
+}
+.line-item:last-of-type { border-bottom: none; }
+
+/* Equalise all buttons inside any card button row */
+.card .btn-row > button {
+  flex: 1;
+  margin-top: 0 !important;
+  width: auto;
+}
+
+/* Alert button */
+.card-alert-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #f97316;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .5625rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  transition: opacity .2s ease;
+}
+.card:hover .card-alert-btn { opacity: 1; }
+.card-alert-btn.alerted { opacity: 1; }
+
+.alert-tip {
+  font-size: .5rem;
+  color: #f97316;
+  white-space: nowrap;
+}
+
+/* Light theme */
+html[data-theme="light"] .card {
+  background: var(--card-bg);
+  border-color: rgba(90,110,190,.1);
+}
+html[data-theme="light"] .card-title { color: #1a2240; }
+html[data-theme="light"] .card-sub   { color: #5a6a8a; }
+html[data-theme="light"] .line-item  { color: #3a4a7a; border-color: rgba(90,110,190,.08); }
+html[data-theme="light"] .metric-main { color: #1a2240; }
+
+/* A clickable list row inside a card: undo the round icon-button sizing that `.card button` applies. */
+.card button.session-row,
+.card button.session-row:hover {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-bottom: 1px solid rgba(124,145,192,.06);
+  border-radius: 0;
+  padding: 6px 0 !important;
+  overflow: visible;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.card button.session-row:last-of-type { border-bottom: none; }
+.card button.session-row > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.card button.session-row > :last-child { flex: 0 0 auto; white-space: nowrap; }

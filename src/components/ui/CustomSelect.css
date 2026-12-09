@@ -1,0 +1,133 @@
+.cs-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* The visible "closed" field */
+.cs-trigger {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(10,18,40,.9);
+  border: 1px solid rgba(111,135,204,.14);
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: .75rem;
+  font-family: inherit;
+  color: #dde8ff;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+  transition: border-color .15s, box-shadow .15s;
+  box-sizing: border-box;
+}
+
+.cs-open .cs-trigger,
+.cs-trigger:focus-visible {
+  border-color: rgba(111,146,255,.4);
+  box-shadow: 0 0 0 3px rgba(111,146,255,.08);
+}
+
+.cs-disabled .cs-trigger {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.cs-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-chevron {
+  flex-shrink: 0;
+  color: var(--muted-2);
+  font-size: .75rem;
+  transition: transform .2s ease;
+  line-height: 1;
+}
+
+.cs-open .cs-chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.cs-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  background: rgba(8,15,36,.97);
+  border: 1px solid rgba(111,135,204,.2);
+  border-radius: 12px;
+  padding: 5px;
+  margin: 0;
+  list-style: none;
+  box-shadow: 0 16px 48px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.3);
+  backdrop-filter: blur(16px);
+}
+
+.cs-option {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: .75rem;
+  font-family: inherit;
+  color: #b8c8e8;
+  cursor: pointer;
+  transition: background .1s, color .1s;
+  user-select: none;
+}
+
+.cs-option:hover {
+  background: rgba(111,146,255,.12);
+  color: #dde8ff;
+}
+
+.cs-option--active {
+  background: rgba(111,146,255,.16);
+  color: #dde8ff;
+  font-weight: 500;
+}
+
+/* ── Light theme ── */
+html[data-theme="light"] .cs-trigger {
+  background: #f5f7ff;
+  border-color: rgba(90,110,190,.14);
+  color: #1a2240;
+}
+
+html[data-theme="light"] .cs-open .cs-trigger,
+html[data-theme="light"] .cs-trigger:focus-visible {
+  border-color: rgba(79,121,234,.4);
+  box-shadow: 0 0 0 3px rgba(79,121,234,.08);
+}
+
+html[data-theme="light"] .cs-chevron {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .cs-dropdown {
+  background: #ffffff;
+  border-color: rgba(90,110,190,.18);
+  box-shadow: 0 16px 48px rgba(0,0,0,.1), 0 2px 8px rgba(0,0,0,.06);
+}
+
+html[data-theme="light"] .cs-option {
+  color: #2a3a6a;
+}
+
+html[data-theme="light"] .cs-option:hover {
+  background: rgba(79,121,234,.08);
+  color: #1a2240;
+}
+
+html[data-theme="light"] .cs-option--active {
+  background: rgba(79,121,234,.12);
+  color: #1a2240;
+}

@@ -1,0 +1,261 @@
+import type { ProjectCardSet } from '../../types';
+
+export const worknestDevCards: ProjectCardSet = {
+  projectName: 'WorkNest',
+  sections: [
+    {
+      id: 'worknest-governance',
+      title: '🛡️ Governance & Gates',
+      cards: [
+        {
+          id: 'us-gate-status',
+          title: 'Gate Status',
+          subtitle: 'WorkNest governance pipeline',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '91%', label: 'pass rate' },
+          description: '5 gates active. 2 stories at gate 3 awaiting review.',
+          statusLine: 'Avg gate time: 4.2 min',
+          actions: [
+            { label: 'Gate Dashboard', icon: 'LayoutList', onClick: 'ghm-gates' },
+            { label: 'Override Log', icon: 'ScrollText', onClick: 'ghm-audit' },
+          ],
+        },
+        {
+          id: 'us-policy-violations',
+          title: 'Policy Violations',
+          subtitle: 'WorkNest compliance',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '3', label: 'active violations' },
+          description: 'Accessibility standards, mobile responsiveness, API documentation.',
+          statusLine: '2 medium · 1 low',
+          actions: [
+            { label: 'Auto-Fix', icon: 'Wand2', onClick: 'gov-fix' },
+            { label: 'Review', icon: 'Eye', onClick: 'gov-review' },
+          ],
+        },
+        {
+          id: 'us-confidence-score',
+          title: 'Confidence Score',
+          subtitle: 'WorkNest story quality',
+          icon: 'TrendingUp',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '87%', label: 'avg confidence' },
+          extraRows: [
+            { label: 'Traceability', value: '91%' },
+            { label: 'Test Coverage', value: '83%' },
+          ],
+          statusLine: '↑ 4% from last sprint',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'gov-reports' },
+            { label: 'Improve Stories', icon: 'Sparkles', onClick: 'gov-improve' },
+          ],
+        },
+      ],
+    },
+    // Developer tools section (added for Developer role)
+    {
+      id: 'dev-tools',
+      title: '🛠️ Developer Tools',
+      cards: [
+        {
+          id: 'dev-code-health',
+          title: 'Code Health',
+          subtitle: 'Static analysis & quality metrics',
+          icon: 'Wrench',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          description: 'Shows code quality, complexity, duplication, and lint issues.',
+          actions: [
+            { label: 'View Health', icon: 'BarChart2', onClick: 'dev-code-health' },
+          ],
+        },
+        {
+          id: 'dev-security',
+          title: 'Security Findings',
+          subtitle: 'Open CVEs and policy violations',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2', label: 'active issues' },
+          description: 'Shows current security alerts and policy violations.',
+          actions: [
+            { label: 'View Issues', icon: 'AlertTriangle', onClick: 'dev-security' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'worknest-agent-fleet',
+      title: '🤖 Agent Fleet',
+      cards: [
+        {
+          id: 'us-agent-activity',
+          title: 'Agent Activity',
+          subtitle: 'WorkNest development agents',
+          icon: 'Bot',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '6', label: 'active agents' },
+          description: 'UI/UX review, accessibility testing, responsive design agents.',
+          statusLine: 'All agents healthy',
+          actions: [
+            { label: 'Agent Dashboard', icon: 'Activity', onClick: 'fleet-sessions' },
+            { label: 'Configure', icon: 'Settings', onClick: 'fleet-policies' },
+          ],
+        },
+        {
+          id: 'us-agent-performance',
+          title: 'Agent Performance',
+          subtitle: 'WorkNest agent metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '93%', label: 'success rate' },
+          extraRows: [
+            { label: 'Avg Response', value: '2.2s' },
+            { label: 'Error Rate', value: '1.4%' },
+          ],
+          statusLine: '↑ 3% from last week',
+          actions: [
+            { label: 'Performance Logs', icon: 'FileText', onClick: 'fleet-history' },
+            { label: 'Optimize', icon: 'Zap', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'us-agent-queue',
+          title: 'Agent Queue',
+          subtitle: 'Pending tasks',
+          icon: 'Clock',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '4', label: 'queued tasks' },
+          description: 'Design reviews, accessibility audits, performance testing.',
+          statusLine: 'Avg wait: 38 min',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'fleet-sessions' },
+            { label: 'Prioritize', icon: 'ArrowUp', onClick: 'fleet-manage' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'worknest-code-delivery',
+      title: '💻 Code & Delivery',
+      cards: [
+        {
+          id: 'us-code-quality',
+          title: 'Code Quality',
+          subtitle: 'WorkNest codebase health',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'B+', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '2.6' },
+            { label: 'Duplication', value: '5.8%' },
+          ],
+          statusLine: '↑ 1 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'cdm-health' },
+            { label: 'Refactor', icon: 'Wrench', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'us-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'WorkNest test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '89%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '94%' },
+            { label: 'Integration', value: '81%' },
+          ],
+          statusLine: 'Target: 90%',
+          actions: [
+            { label: 'Coverage Report', icon: 'PieChart', onClick: 'cdm-health' },
+            { label: 'Add Tests', icon: 'Plus', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'us-deployment-status',
+          title: 'Deployment Status',
+          subtitle: 'WorkNest releases',
+          icon: 'Rocket',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'v2.4.3', label: 'live version' },
+          description: 'Last deployment: 6 hours ago. 3 features deployed.',
+          statusLine: 'All systems operational',
+          actions: [
+            { label: 'Deploy History', icon: 'History', onClick: 'cdm-trace' },
+            { label: 'Rollback', icon: 'Undo', onClick: 'cdm-trace' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'worknest-handoff-delivery',
+      title: '📋 Handoff & Delivery',
+      cards: [
+        {
+          id: 'us-handoff-queue',
+          title: 'Handoff Queue',
+          subtitle: 'Stories ready for delivery',
+          icon: 'Package',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '8', label: 'ready for handoff' },
+          description: '5 features, 3 UX improvements completed and tested.',
+          statusLine: 'Avg handoff time: 1.4 days',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'hdm-signals' },
+            { label: 'Deliver', icon: 'Send', onClick: 'hdm-signals' },
+          ],
+        },
+        {
+          id: 'us-delivery-metrics',
+          title: 'Delivery Metrics',
+          subtitle: 'WorkNest delivery performance',
+          icon: 'TrendingUp',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '95%', label: 'on-time delivery' },
+          extraRows: [
+            { label: 'Cycle Time', value: '4.8 days' },
+            { label: 'Throughput', value: '11 stories/week' },
+          ],
+          statusLine: '↑ 5% from last sprint',
+          actions: [
+            { label: 'Metrics Dashboard', icon: 'BarChart3', onClick: 'hdm-milestones' },
+            { label: 'Optimize', icon: 'Target', onClick: 'hdm-unblock' },
+          ],
+        },
+        {
+          id: 'us-feedback-loop',
+          title: 'Feedback Loop',
+          subtitle: 'Post-delivery feedback',
+          icon: 'MessageCircle',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '4.6', label: 'avg rating' },
+          description: '14 feedback items collected. 3 requiring UX refinements.',
+          statusLine: '↑ 0.3 from last month',
+          actions: [
+            { label: 'View Feedback', icon: 'Eye', onClick: 'hdm-signals' },
+            { label: 'Follow Up', icon: 'Reply', onClick: 'hdm-signals' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default worknestDevCards;

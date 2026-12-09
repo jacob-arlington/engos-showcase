@@ -1,0 +1,4 @@
+window.ENGOS_CONFIG = {
+  apiBaseUrl: "/api",
+  oidcIssuerUrl: "${OIDC_ISSUER_URL}"
+};

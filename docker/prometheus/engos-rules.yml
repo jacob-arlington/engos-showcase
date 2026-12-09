@@ -1,0 +1,27 @@
+# Recording rules that publish explicitly named ratios, rates and latencies for EngOS cards.
+groups:
+  - name: engos-api
+    rules:
+      - record: engos_api_availability_ratio
+        expr: avg_over_time(up{job="engos-api"}[5m])
+        labels:
+          service: engos-api
+      - record: engos_api_error_ratio
+        expr: sum(rate(engos_http_requests_total{job="engos-api",status="5xx"}[5m])) / clamp_min(sum(rate(engos_http_requests_total{job="engos-api"}[5m])), 1e-9)
+        labels:
+          service: engos-api
+      - record: engos_api_request_duration_p95_seconds
+        expr: histogram_quantile(0.95, sum by (le) (rate(engos_http_request_duration_seconds_bucket{job="engos-api"}[5m])))
+        labels:
+          service: engos-api
+      - record: engos_api_requests_per_second
+        expr: sum(rate(engos_http_requests_total{job="engos-api"}[5m]))
+        labels:
+          service: engos-api
+      # Measured capacity: scripts/load_test_api.py against GET /api/onboarding/workspaces on the local
+      # stack, 2026-11-26. Throughput plateaued at 418.15 req/s (p95 5.9 ms at 2 concurrent clients,
+      # 136 ms at 32, no errors). Re-run the load test and update this constant when the API changes.
+      - record: engos_api_capacity_utilization_ratio
+        expr: engos_api_requests_per_second / 418.15
+        labels:
+          service: engos-api

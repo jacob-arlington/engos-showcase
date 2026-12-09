@@ -1,0 +1,2 @@
+.governance-evidence-dialog { position: fixed; inset: 0; z-index: 1100; }
+.governance-evidence-dialog > [role="dialog"] { position: fixed; inset: 0; }

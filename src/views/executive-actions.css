@@ -1,0 +1,55 @@
+.executive-action-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.executive-action-controls label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted-2);
+  font-size: 0.5625rem;
+}
+
+.executive-action-controls select {
+  max-width: 190px;
+  min-width: 105px;
+  border: 1px solid rgba(111, 135, 204, 0.2);
+  border-radius: 7px;
+  padding: 5px 7px;
+  background: rgba(8, 16, 35, 0.9);
+  color: #c7d2f2;
+  font: inherit;
+  font-size: 0.625rem;
+}
+
+.executive-action-controls button {
+  padding: 5px 9px;
+  min-height: 27px;
+}
+
+.executive-action-state {
+  margin-top: 2px;
+}
+
+.executive-action-expand {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.executive-action-note,
+.executive-action-error {
+  margin-top: 7px;
+}
+
+.executive-action-error {
+  color: var(--red);
+}
+
+html[data-theme="light"] .executive-action-controls select {
+  background: #fff;
+  color: #1a2240;
+  border-color: rgba(90, 110, 190, 0.2);
+}

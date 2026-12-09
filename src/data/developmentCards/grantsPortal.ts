@@ -1,0 +1,263 @@
+import type { ProjectCardSet } from '../../types';
+
+export const grantsPortalDevCards: ProjectCardSet = {
+  projectName: 'GovGrants Portal',
+  sections: [
+    {
+      id: 'grantsportal-governance',
+      title: '🛡️ Governance & Gates',
+      cards: [
+        {
+          id: 'mp-gate-status',
+          title: 'Gate Status',
+          subtitle: 'GovGrants Portal governance pipeline',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '88%', label: 'pass rate' },
+          description: '6 gates active. 4 stories at gate 2 awaiting review.',
+          statusLine: 'Avg gate time: 6.1 min',
+          actions: [
+            { label: 'Gate Dashboard', icon: 'LayoutList', onClick: 'ghm-gates' },
+            { label: 'Override Log', icon: 'ScrollText', onClick: 'ghm-audit' },
+          ],
+        },
+        {
+          id: 'mp-policy-violations',
+          title: 'Policy Violations',
+          subtitle: 'GovGrants Portal compliance',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '7', label: 'active violations', color: 'var(--red)' },
+          description: 'Data security breaches, audit logging failures, compliance reporting gaps.',
+          statusLine: '4 critical · 2 high · 1 medium',
+          highlightBox: { text: '🚨 4 critical violations — regulatory risk', color: 'red' },
+          actions: [
+            { label: 'Fix Critical', icon: 'Wand2', onClick: 'gov-fix' },
+            { label: 'Security Audit', icon: 'Eye', onClick: 'gov-review' },
+          ],
+        },
+        {
+          id: 'mp-confidence-score',
+          title: 'Confidence Score',
+          subtitle: 'GovGrants Portal story quality',
+          icon: 'TrendingUp',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '72%', label: 'avg confidence' },
+          extraRows: [
+            { label: 'Traceability', value: '78%' },
+            { label: 'Test Coverage', value: '65%' },
+          ],
+          statusLine: '↓ 12% from last sprint',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'gov-reports' },
+            { label: 'Improve Stories', icon: 'Sparkles', onClick: 'gov-improve' },
+          ],
+        },
+      ],
+    },
+    // Developer tools section (added for Developer role)
+    {
+      id: 'dev-tools',
+      title: '🛠️ Developer Tools',
+      cards: [
+        {
+          id: 'dev-code-health',
+          title: 'Code Health',
+          subtitle: 'Static analysis & quality metrics',
+          icon: 'Wrench',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          description: 'Shows code quality, complexity, duplication, and lint issues.',
+          actions: [
+            { label: 'View Health', icon: 'BarChart2', onClick: 'dev-code-health' },
+          ],
+        },
+        {
+          id: 'dev-security',
+          title: 'Security Findings',
+          subtitle: 'Open CVEs and policy violations',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2', label: 'active issues' },
+          description: 'Shows current security alerts and policy violations.',
+          actions: [
+            { label: 'View Issues', icon: 'AlertTriangle', onClick: 'dev-security' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grantsportal-agent-fleet',
+      title: '🤖 Agent Fleet',
+      cards: [
+        {
+          id: 'mp-agent-activity',
+          title: 'Agent Activity',
+          subtitle: 'GovGrants Portal development agents',
+          icon: 'Bot',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '9', label: 'active agents' },
+          description: 'Security scanning, compliance monitoring, audit trail agents.',
+          statusLine: '3 agents showing errors',
+          actions: [
+            { label: 'Agent Dashboard', icon: 'Activity', onClick: 'fleet-sessions' },
+            { label: 'Troubleshoot', icon: 'Bug', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'mp-agent-performance',
+          title: 'Agent Performance',
+          subtitle: 'GovGrants Portal agent metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '78%', label: 'success rate' },
+          extraRows: [
+            { label: 'Avg Response', value: '4.1s' },
+            { label: 'Error Rate', value: '6.2%' },
+          ],
+          statusLine: '↓ 8% from last week',
+          actions: [
+            { label: 'Performance Logs', icon: 'FileText', onClick: 'fleet-history' },
+            { label: 'Debug Issues', icon: 'Bug', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'mp-agent-queue',
+          title: 'Agent Queue',
+          subtitle: 'Pending tasks',
+          icon: 'Clock',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '18', label: 'queued tasks', color: 'var(--red)' },
+          description: 'Security audits, compliance checks, data validation.',
+          statusLine: 'Avg wait: 3.4 hours',
+          highlightBox: { text: '⚠ Critical backlog — scale agents urgently', color: 'red' },
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'fleet-sessions' },
+            { label: 'Scale Up', icon: 'Plus', onClick: 'fleet-manage' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grantsportal-code-delivery',
+      title: '💻 Code & Delivery',
+      cards: [
+        {
+          id: 'mp-code-quality',
+          title: 'Code Quality',
+          subtitle: 'GovGrants Portal codebase health',
+          icon: 'Code',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: 'D', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '4.7' },
+            { label: 'Duplication', value: '18.3%' },
+          ],
+          statusLine: '↓ 3 grades from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'cdm-health' },
+            { label: 'Refactor Critical', icon: 'Wrench', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'mp-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'GovGrants Portal test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '54%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '61%' },
+            { label: 'Integration', value: '42%' },
+          ],
+          statusLine: 'Target: 85% — 31% below',
+          actions: [
+            { label: 'Coverage Report', icon: 'PieChart', onClick: 'cdm-health' },
+            { label: 'Add Tests', icon: 'Plus', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'mp-deployment-status',
+          title: 'Deployment Status',
+          subtitle: 'GovGrants Portal releases',
+          icon: 'Rocket',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: 'v1.6.2', label: 'live version' },
+          description: 'Last deployment: 2 days ago. 1 hotfix deployed.',
+          statusLine: 'Performance issues reported',
+          actions: [
+            { label: 'Deploy History', icon: 'History', onClick: 'cdm-trace' },
+            { label: 'Monitor', icon: 'Activity', onClick: 'cdm-health' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grantsportal-handoff-delivery',
+      title: '📋 Handoff & Delivery',
+      cards: [
+        {
+          id: 'mp-handoff-queue',
+          title: 'Handoff Queue',
+          subtitle: 'Stories ready for delivery',
+          icon: 'Package',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '4', label: 'ready for handoff' },
+          description: '2 features, 2 security fixes completed and tested.',
+          statusLine: 'Avg handoff time: 3.2 days',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'hdm-signals' },
+            { label: 'Deliver', icon: 'Send', onClick: 'hdm-signals' },
+          ],
+        },
+        {
+          id: 'mp-delivery-metrics',
+          title: 'Delivery Metrics',
+          subtitle: 'GovGrants Portal delivery performance',
+          icon: 'TrendingUp',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '65%', label: 'on-time delivery' },
+          extraRows: [
+            { label: 'Cycle Time', value: '12.4 days' },
+            { label: 'Throughput', value: '4 stories/week' },
+          ],
+          statusLine: '↓ 18% from last sprint',
+          actions: [
+            { label: 'Metrics Dashboard', icon: 'BarChart3', onClick: 'hdm-milestones' },
+            { label: 'Process Review', icon: 'Search', onClick: 'hdm-milestones' },
+          ],
+        },
+        {
+          id: 'mp-feedback-loop',
+          title: 'Feedback Loop',
+          subtitle: 'Post-delivery feedback',
+          icon: 'MessageCircle',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2.8', label: 'avg rating' },
+          description: '9 feedback items collected. 6 requiring urgent fixes.',
+          statusLine: '↓ 1.1 from last month',
+          actions: [
+            { label: 'View Feedback', icon: 'Eye', onClick: 'hdm-signals' },
+            { label: 'Urgent Fixes', icon: 'AlertTriangle', onClick: 'hdm-signals' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default grantsPortalDevCards;

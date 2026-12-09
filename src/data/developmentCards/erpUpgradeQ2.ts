@@ -1,0 +1,261 @@
+import type { ProjectCardSet } from '../../types';
+
+export const erpUpgradeQ2DevCards: ProjectCardSet = {
+  projectName: 'ERP Upgrade Q2',
+  sections: [
+    {
+      id: 'erpupgradeq2-governance',
+      title: '🛡️ Governance & Gates',
+      cards: [
+        {
+          id: 'euq2-gate-status',
+          title: 'Gate Status',
+          subtitle: 'ERP Upgrade Q2 governance pipeline',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '95%', label: 'pass rate' },
+          description: '3 gates active. 1 story at gate 4 awaiting final approval.',
+          statusLine: 'Avg gate time: 3.4 min',
+          actions: [
+            { label: 'Gate Dashboard', icon: 'LayoutList', onClick: 'ghm-gates' },
+            { label: 'Override Log', icon: 'ScrollText', onClick: 'ghm-audit' },
+          ],
+        },
+        {
+          id: 'euq2-policy-violations',
+          title: 'Policy Violations',
+          subtitle: 'ERP Upgrade Q2 compliance',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '1', label: 'active violation' },
+          description: 'Minor documentation update needed for change management.',
+          statusLine: '1 low priority',
+          actions: [
+            { label: 'Review Policy', icon: 'Eye', onClick: 'gov-review' },
+            { label: 'Update Docs', icon: 'FileText', onClick: 'gov-improve' },
+          ],
+        },
+        {
+          id: 'euq2-confidence-score',
+          title: 'Confidence Score',
+          subtitle: 'ERP Upgrade Q2 story quality',
+          icon: 'TrendingUp',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '94%', label: 'avg confidence' },
+          extraRows: [
+            { label: 'Traceability', value: '97%' },
+            { label: 'Test Coverage', value: '91%' },
+          ],
+          statusLine: '↑ 1% from last sprint',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'gov-reports' },
+            { label: 'Maintain Standards', icon: 'Check', onClick: 'gov-improve' },
+          ],
+        },
+      ],
+    },
+    // Developer tools section (added for Developer role)
+    {
+      id: 'dev-tools',
+      title: '🛠️ Developer Tools',
+      cards: [
+        {
+          id: 'dev-code-health',
+          title: 'Code Health',
+          subtitle: 'Static analysis & quality metrics',
+          icon: 'Wrench',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          description: 'Shows code quality, complexity, duplication, and lint issues.',
+          actions: [
+            { label: 'View Health', icon: 'BarChart2', onClick: 'dev-code-health' },
+          ],
+        },
+        {
+          id: 'dev-security',
+          title: 'Security Findings',
+          subtitle: 'Open CVEs and policy violations',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2', label: 'active issues' },
+          description: 'Shows current security alerts and policy violations.',
+          actions: [
+            { label: 'View Issues', icon: 'AlertTriangle', onClick: 'dev-security' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erpupgradeq2-agent-fleet',
+      title: '🤖 Agent Fleet',
+      cards: [
+        {
+          id: 'euq2-agent-activity',
+          title: 'Agent Activity',
+          subtitle: 'ERP Upgrade Q2 development agents',
+          icon: 'Bot',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '5', label: 'active agents' },
+          description: 'Data migration, system integration, regression testing agents.',
+          statusLine: 'All agents performing optimally',
+          actions: [
+            { label: 'Agent Dashboard', icon: 'Activity', onClick: 'fleet-sessions' },
+            { label: 'Configure', icon: 'Settings', onClick: 'fleet-policies' },
+          ],
+        },
+        {
+          id: 'euq2-agent-performance',
+          title: 'Agent Performance',
+          subtitle: 'ERP Upgrade Q2 agent metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '96%', label: 'success rate' },
+          extraRows: [
+            { label: 'Avg Response', value: '1.9s' },
+            { label: 'Error Rate', value: '0.9%' },
+          ],
+          statusLine: '↑ 1% from last week',
+          actions: [
+            { label: 'Performance Logs', icon: 'FileText', onClick: 'fleet-history' },
+            { label: 'Optimize', icon: 'Zap', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'euq2-agent-queue',
+          title: 'Agent Queue',
+          subtitle: 'Pending tasks',
+          icon: 'Clock',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '1', label: 'queued task' },
+          description: 'Final regression test suite execution.',
+          statusLine: 'Avg wait: 8 min',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'fleet-sessions' },
+            { label: 'Prioritize', icon: 'ArrowUp', onClick: 'fleet-manage' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erpupgradeq2-code-delivery',
+      title: '💻 Code & Delivery',
+      cards: [
+        {
+          id: 'euq2-code-quality',
+          title: 'Code Quality',
+          subtitle: 'ERP Upgrade Q2 codebase health',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '2.1' },
+            { label: 'Duplication', value: '3.2%' },
+          ],
+          statusLine: 'Stable from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'cdm-health' },
+            { label: 'Refactor', icon: 'Wrench', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'euq2-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'ERP Upgrade Q2 test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '93%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '97%' },
+            { label: 'Integration', value: '87%' },
+          ],
+          statusLine: 'Target: 90% — exceeded',
+          actions: [
+            { label: 'Coverage Report', icon: 'PieChart', onClick: 'cdm-health' },
+            { label: 'Add Tests', icon: 'Plus', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'euq2-deployment-status',
+          title: 'Deployment Status',
+          subtitle: 'ERP Upgrade Q2 releases',
+          icon: 'Rocket',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'v2.8.1', label: 'live version' },
+          description: 'Last deployment: 1 day ago. 2 features deployed.',
+          statusLine: 'All systems operational',
+          actions: [
+            { label: 'Deploy History', icon: 'History', onClick: 'cdm-trace' },
+            { label: 'Rollback', icon: 'Undo', onClick: 'cdm-trace' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erpupgradeq2-handoff-delivery',
+      title: '📋 Handoff & Delivery',
+      cards: [
+        {
+          id: 'euq2-handoff-queue',
+          title: 'Handoff Queue',
+          subtitle: 'Stories ready for delivery',
+          icon: 'Package',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '3', label: 'ready for handoff' },
+          description: '2 integration features, 1 data migration completed and tested.',
+          statusLine: 'Avg handoff time: 1.1 days',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'hdm-signals' },
+            { label: 'Deliver', icon: 'Send', onClick: 'hdm-signals' },
+          ],
+        },
+        {
+          id: 'euq2-delivery-metrics',
+          title: 'Delivery Metrics',
+          subtitle: 'ERP Upgrade Q2 delivery performance',
+          icon: 'TrendingUp',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '97%', label: 'on-time delivery' },
+          extraRows: [
+            { label: 'Cycle Time', value: '3.9 days' },
+            { label: 'Throughput', value: '13 stories/week' },
+          ],
+          statusLine: '↑ 2% from last sprint',
+          actions: [
+            { label: 'Metrics Dashboard', icon: 'BarChart3', onClick: 'hdm-milestones' },
+            { label: 'Optimize', icon: 'Target', onClick: 'hdm-unblock' },
+          ],
+        },
+        {
+          id: 'euq2-feedback-loop',
+          title: 'Feedback Loop',
+          subtitle: 'Post-delivery feedback',
+          icon: 'MessageCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '4.8', label: 'avg rating' },
+          description: '7 feedback items collected. All positive.',
+          statusLine: '↑ 0.2 from last month',
+          actions: [
+            { label: 'View Feedback', icon: 'Eye', onClick: 'hdm-signals' },
+            { label: 'Follow Up', icon: 'Reply', onClick: 'hdm-signals' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default erpUpgradeQ2DevCards;

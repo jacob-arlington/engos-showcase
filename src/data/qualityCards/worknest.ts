@@ -1,0 +1,231 @@
+import type { ProjectCardSet } from '../../types';
+
+export const worknestQualityCards: ProjectCardSet = {
+  projectName: 'WorkNest',
+  sections: [
+    {
+      id: 'worknest-testing',
+      title: '🧪 Testing & Coverage',
+      cards: [
+        {
+          id: 'us-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'worknest test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '87%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '92%' },
+            { label: 'Integration', value: '78%' },
+          ],
+          statusLine: 'Target: 90%',
+          actions: [
+            { label: 'Coverage Report', icon: 'BarChart3' },
+            { label: 'Add Tests', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'us-test-execution',
+          title: 'Test Execution',
+          subtitle: 'worknest CI/CD results',
+          icon: 'Play',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '91%', label: 'pass rate' },
+          extraRows: [
+            { label: 'Total Tests', value: '2,856' },
+            { label: 'Failed Tests', value: '28' },
+          ],
+          statusLine: '↓ 1% from last week',
+          actions: [
+            { label: 'Test Results', icon: 'FileText' },
+            { label: 'Re-run Failed', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'us-flaky-tests',
+          title: 'Flaky Tests',
+          subtitle: 'worknest unstable tests',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '9', label: 'flaky tests' },
+          description: 'Tests failing intermittently. 4 tests quarantined.',
+          statusLine: '3 new this week',
+          actions: [
+            { label: 'Quarantine List', icon: 'ShieldAlert' },
+            { label: 'Fix Flakes', icon: 'Wrench' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'worknest-security',
+      title: '🔒 Security & Compliance',
+      cards: [
+        {
+          id: 'us-security-scan',
+          title: 'Security Scan',
+          subtitle: 'worknest vulnerabilities',
+          icon: 'Shield',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '12', label: 'vulnerabilities' },
+          description: '3 high, 6 medium, 3 low priority. 2 blocking deployment.',
+          statusLine: '↑ 5 from last scan',
+          actions: [
+            { label: 'Security Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'us-compliance',
+          title: 'Compliance',
+          subtitle: 'worknest regulatory status',
+          icon: 'CheckCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '96%', label: 'compliant' },
+          extraRows: [
+            { label: 'GDPR', value: '98%' },
+            { label: 'COPPA', value: '92%' },
+          ],
+          statusLine: 'COPPA audit pending',
+          actions: [
+            { label: 'Compliance Dashboard', icon: 'BarChart3' },
+            { label: 'Audit Logs', icon: 'ScrollText' },
+          ],
+        },
+        {
+          id: 'us-access-control',
+          title: 'Access Control',
+          subtitle: 'worknest permissions',
+          icon: 'Lock',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '3', label: 'violations' },
+          description: 'Workspace sharing permissions misconfigured.',
+          statusLine: 'Last review: 2 days ago',
+          actions: [
+            { label: 'Access Review', icon: 'Eye' },
+            { label: 'Audit Log', icon: 'FileText' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'worknest-code-quality',
+      title: '💻 Code Quality',
+      cards: [
+        {
+          id: 'us-code-metrics',
+          title: 'Code Metrics',
+          subtitle: 'worknest quality indicators',
+          icon: 'Code',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: 'B', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '3.1' },
+            { label: 'Duplication', value: '7.8%' },
+          ],
+          statusLine: '↓ 0.2 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3' },
+            { label: 'Refactor', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'us-static-analysis',
+          title: 'Static Analysis',
+          subtitle: 'worknest code checks',
+          icon: 'Search',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '67', label: 'issues found' },
+          description: '18 critical, 25 major, 24 minor. 4 blocking merge.',
+          statusLine: '↑ 15 from last week',
+          actions: [
+            { label: 'Analysis Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Check' },
+          ],
+        },
+        {
+          id: 'us-performance',
+          title: 'Performance',
+          subtitle: 'worknest runtime metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '85%', label: 'performance score' },
+          extraRows: [
+            { label: 'Load Time', value: '2.8s' },
+            { label: 'Memory Usage', value: '82%' },
+          ],
+          statusLine: 'Target: 90%',
+          actions: [
+            { label: 'Performance Report', icon: 'BarChart3' },
+            { label: 'Optimize', icon: 'Zap' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'worknest-monitoring',
+      title: '📊 Monitoring & Alerts',
+      cards: [
+        {
+          id: 'us-error-rates',
+          title: 'Error Rates',
+          subtitle: 'worknest production monitoring',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '3.2%', label: 'error rate' },
+          description: 'Above acceptable threshold. 22 errors in last hour.',
+          statusLine: '↑ 1.1% from yesterday',
+          actions: [
+            { label: 'Error Dashboard', icon: 'BarChart3' },
+            { label: 'Investigate', icon: 'Search' },
+          ],
+        },
+        {
+          id: 'us-uptime',
+          title: 'Uptime',
+          subtitle: 'worknest availability',
+          icon: 'Activity',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '98.7%', label: 'uptime' },
+          extraRows: [
+            { label: 'MTTR', value: '22 min' },
+            { label: 'Incidents', value: '7 this month' },
+          ],
+          statusLine: 'Target: 99.5%',
+          actions: [
+            { label: 'Uptime Report', icon: 'BarChart3' },
+            { label: 'Incident Log', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'us-alerts',
+          title: 'Active Alerts',
+          subtitle: 'worknest notifications',
+          icon: 'Bell',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '8', label: 'active alerts' },
+          description: '3 critical, 3 warning, 2 info. Performance alerts active.',
+          statusLine: '4 new today',
+          actions: [
+            { label: 'Alert Dashboard', icon: 'LayoutDashboard' },
+            { label: 'Acknowledge', icon: 'Check' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default worknestQualityCards;

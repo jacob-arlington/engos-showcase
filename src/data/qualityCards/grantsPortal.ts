@@ -1,0 +1,231 @@
+import type { ProjectCardSet } from '../../types';
+
+export const grantsPortalQualityCards: ProjectCardSet = {
+  projectName: 'GovGrants Portal',
+  sections: [
+    {
+      id: 'grantsportal-testing',
+      title: '🧪 Testing & Coverage',
+      cards: [
+        {
+          id: 'mp-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'GovGrants Portal test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '93%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '97%' },
+            { label: 'Integration', value: '86%' },
+          ],
+          statusLine: 'Target: 95%',
+          actions: [
+            { label: 'Coverage Report', icon: 'BarChart3' },
+            { label: 'Add Tests', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'mp-test-execution',
+          title: 'Test Execution',
+          subtitle: 'GovGrants Portal CI/CD results',
+          icon: 'Play',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '95%', label: 'pass rate' },
+          extraRows: [
+            { label: 'Total Tests', value: '3,421' },
+            { label: 'Failed Tests', value: '15' },
+          ],
+          statusLine: '↑ 1% from last week',
+          actions: [
+            { label: 'Test Results', icon: 'FileText' },
+            { label: 'Re-run Failed', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'mp-flaky-tests',
+          title: 'Flaky Tests',
+          subtitle: 'GovGrants Portal unstable tests',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '4', label: 'flaky tests' },
+          description: 'Tests failing intermittently. 2 tests quarantined.',
+          statusLine: '1 new this week',
+          actions: [
+            { label: 'Quarantine List', icon: 'ShieldAlert' },
+            { label: 'Fix Flakes', icon: 'Wrench' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grantsportal-security',
+      title: '🔒 Security & Compliance',
+      cards: [
+        {
+          id: 'mp-security-scan',
+          title: 'Security Scan',
+          subtitle: 'GovGrants Portal vulnerabilities',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '1', label: 'vulnerability' },
+          description: '1 low priority. Non-blocking.',
+          statusLine: '↓ 3 from last scan',
+          actions: [
+            { label: 'Security Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'mp-compliance',
+          title: 'Compliance',
+          subtitle: 'GovGrants Portal regulatory status',
+          icon: 'CheckCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '98%', label: 'compliant' },
+          extraRows: [
+            { label: 'GDPR', value: '100%' },
+            { label: 'MyCC', value: '96%' },
+          ],
+          statusLine: 'All audits passing',
+          actions: [
+            { label: 'Compliance Dashboard', icon: 'BarChart3' },
+            { label: 'Audit Logs', icon: 'ScrollText' },
+          ],
+        },
+        {
+          id: 'mp-access-control',
+          title: 'Access Control',
+          subtitle: 'GovGrants Portal permissions',
+          icon: 'Lock',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'violations' },
+          description: 'All permissions properly configured for government roles.',
+          statusLine: 'Last review: 1 day ago',
+          actions: [
+            { label: 'Access Review', icon: 'Eye' },
+            { label: 'Audit Log', icon: 'FileText' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grantsportal-code-quality',
+      title: '💻 Code Quality',
+      cards: [
+        {
+          id: 'mp-code-metrics',
+          title: 'Code Metrics',
+          subtitle: 'GovGrants Portal quality indicators',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '1.9' },
+            { label: 'Duplication', value: '2.1%' },
+          ],
+          statusLine: '↑ 0.1 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3' },
+            { label: 'Refactor', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'mp-static-analysis',
+          title: 'Static Analysis',
+          subtitle: 'GovGrants Portal code checks',
+          icon: 'Search',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '12', label: 'issues found' },
+          description: '3 critical, 5 major, 4 minor. None blocking merge.',
+          statusLine: '↓ 8 from last week',
+          actions: [
+            { label: 'Analysis Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Check' },
+          ],
+        },
+        {
+          id: 'mp-performance',
+          title: 'Performance',
+          subtitle: 'GovGrants Portal runtime metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '97%', label: 'performance score' },
+          extraRows: [
+            { label: 'Load Time', value: '1.2s' },
+            { label: 'Memory Usage', value: '58%' },
+          ],
+          statusLine: 'Target: 95%',
+          actions: [
+            { label: 'Performance Report', icon: 'BarChart3' },
+            { label: 'Optimize', icon: 'Zap' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grantsportal-monitoring',
+      title: '📊 Monitoring & Alerts',
+      cards: [
+        {
+          id: 'mp-error-rates',
+          title: 'Error Rates',
+          subtitle: 'GovGrants Portal production monitoring',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0.5%', label: 'error rate' },
+          description: 'Within acceptable threshold. 2 errors in last hour.',
+          statusLine: '↓ 0.1% from yesterday',
+          actions: [
+            { label: 'Error Dashboard', icon: 'BarChart3' },
+            { label: 'Investigate', icon: 'Search' },
+          ],
+        },
+        {
+          id: 'mp-uptime',
+          title: 'Uptime',
+          subtitle: 'GovGrants Portal availability',
+          icon: 'Activity',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '99.95%', label: 'uptime' },
+          extraRows: [
+            { label: 'MTTR', value: '4 min' },
+            { label: 'Incidents', value: '0 this month' },
+          ],
+          statusLine: 'Target: 99.9%',
+          actions: [
+            { label: 'Uptime Report', icon: 'BarChart3' },
+            { label: 'Incident Log', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'mp-alerts',
+          title: 'Active Alerts',
+          subtitle: 'GovGrants Portal notifications',
+          icon: 'Bell',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '2', label: 'active alerts' },
+          description: '2 info alerts. No critical or warning alerts.',
+          statusLine: 'Routine maintenance alerts',
+          actions: [
+            { label: 'Alert Dashboard', icon: 'LayoutDashboard' },
+            { label: 'Acknowledge', icon: 'Check' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default grantsPortalQualityCards;

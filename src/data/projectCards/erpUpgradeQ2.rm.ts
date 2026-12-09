@@ -1,0 +1,187 @@
+import type { ProjectCardSet } from '../../types';
+
+const erpUpgradeQ2RMCards: ProjectCardSet = {
+  projectName: 'ERP Upgrade Q2',
+  sections: [
+    {
+      id: 'erp-rm-pipeline',
+      title: 'ERP Upgrade Q2 — Release Pipeline',
+      cards: [
+        {
+          id: 'erp-rm-env-status',
+          title: 'Environment Status',
+          subtitle: 'ERP Upgrade Q2 · all environments',
+          icon: 'Layers',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '1/4', label: 'envs healthy', color: 'var(--red)' },
+          extraRows: [
+            { label: 'Production v4.6.2', value: '99.74% SLO ✓' },
+            { label: 'Pre-Prod v4.7.0', value: 'BLOCKED — data migration' },
+            { label: 'Staging v4.7.0', value: 'FAILED — SAP timeout' },
+            { label: 'Development v4.7.1', value: 'Healthy' },
+          ],
+          statusLine: 'Pre-Prod and Staging blocked — SAP module migration failures',
+          highlightBox: { text: '🔴 Critical: ERP data migration failure in staging — journal entry integrity checks failing; blocking all promotion', color: 'red' },
+          actions: [
+            { label: 'View Topology', icon: 'Network' },
+            { label: 'Configure Paths', icon: 'Settings' },
+          ],
+        },
+        {
+          id: 'erp-rm-gates',
+          title: 'Promotion Gate Status',
+          subtitle: 'ERP Upgrade Q2 v4.7.0 · policy engine',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '0/4', label: 'gates passing', color: 'var(--red)' },
+          extraRows: [
+            { label: 'Readiness Gate', value: '58% ✗ critical' },
+            { label: 'Security Gate', value: 'FAILED — high CVE' },
+            { label: 'Data Migration', value: 'FAILED — integrity' },
+            { label: 'Manual Approval', value: '0/6 — not started' },
+          ],
+          statusLine: 'All gates failing — major release, requires full gate reset',
+          actions: [
+            { label: 'Review Gate', icon: 'Eye' },
+            { label: 'Escalate', icon: 'ArrowUpRight' },
+          ],
+        },
+        {
+          id: 'erp-rm-release-timeline',
+          title: 'Release Timeline',
+          subtitle: 'ERP Upgrade Q2 · upcoming windows',
+          icon: 'GitBranch',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: 'v4.7', label: 'at risk', color: 'var(--red)' },
+          extraRows: [
+            { label: 'v4.7.0 Pre-Prod', value: 'Blocked — all gates' },
+            { label: 'v4.7.0 Production', value: 'Was May 31 — slipping' },
+            { label: 'v4.6.2 Production', value: 'Live · extended freeze' },
+          ],
+          statusLine: 'Q2 deadline at risk — earliest June 14 if migration fixed by May 20',
+          actions: [
+            { label: 'Review Plan', icon: 'FileText' },
+            { label: 'Set Auto-Rollback', icon: 'RotateCcw' },
+          ],
+        },
+        {
+          id: 'erp-rm-slo',
+          title: 'SLO Burn Rate',
+          subtitle: 'ERP Upgrade Q2 · error budget',
+          icon: 'Activity',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '44%', label: 'budget remaining', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Burn rate', value: '2.1%/day ✗' },
+            { label: 'Synthetic probes', value: '10/16 passing' },
+            { label: 'Last probe', value: '11:02:18 UTC' },
+          ],
+          statusLine: '⚠ High burn rate — SAP timeouts impacting probe success',
+          highlightBox: { text: '⚠ At 2.1%/day budget will exhaust in 21 days — SAP connector fix required', color: 'amber' },
+          actions: [
+            { label: 'Probe Results', icon: 'Eye' },
+            { label: 'SLO Dashboard', icon: 'BarChart3' },
+          ],
+        },
+        {
+          id: 'erp-rm-flags',
+          title: 'Feature Flags',
+          subtitle: 'ERP Upgrade Q2 · active & stale',
+          icon: 'ToggleRight',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '3', label: 'stale flags', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'erp-v47-migration', value: 'Active 18d · ERP-0421' },
+            { label: 'old-approval-flow', value: 'Stale 55d — cleanup' },
+            { label: 'legacy-gl-reporting', value: 'Stale 90d — cleanup' },
+            { label: 'sap-v46-compat', value: 'Stale 30d — cleanup' },
+          ],
+          statusLine: '3 stale flags — cleanup required before v4.7 production',
+          actions: [
+            { label: 'Review Flags', icon: 'Eye' },
+            { label: 'Cleanup Stale', icon: 'Trash2' },
+          ],
+        },
+        {
+          id: 'erp-rm-sbom',
+          title: 'SBOM & Artifact Signing',
+          subtitle: 'ERP Upgrade Q2 v4.7.0 · supply chain',
+          icon: 'Package',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '91.4%', label: 'SBOM coverage', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'Components tracked', value: '204' },
+            { label: 'Artifact signing', value: '97% — 6 unsigned' },
+            { label: 'Transparency log', value: 'Rekor #924471' },
+          ],
+          statusLine: '⚠ SBOM and signing incomplete — SAP vendor artifacts untracked',
+          actions: [
+            { label: 'View SBOM', icon: 'Eye' },
+            { label: 'Download', icon: 'Download' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erp-rm-observability',
+      title: 'Observability & Drift',
+      cards: [
+        {
+          id: 'erp-rm-drift',
+          title: 'Drift Detection',
+          subtitle: 'ERP Upgrade Q2 IaC reconciliation',
+          icon: 'GitCompare',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '4', label: 'resources drifted', color: 'var(--red)' },
+          description: 'Staging: SAP config, Pre-Prod: DB schema, auth service, scheduler.',
+          statusLine: 'Auto-reconcile disabled — data migration in progress',
+          highlightBox: { text: '⚠ Auto-reconcile paused during SAP migration — manual review required before re-enabling', color: 'amber' },
+          actions: [
+            { label: 'View Diff', icon: 'GitCompare' },
+            { label: 'Reconcile Now', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'erp-rm-pipeline-def',
+          title: 'Pipeline Definition',
+          subtitle: 'ERP Upgrade Q2 · pipeline.yaml',
+          icon: 'FileCode',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: 'v4.7.0', label: 'active pipeline' },
+          description: 'sha:e2b9d · 81% policy compliant.',
+          statusLine: 'SAP migration step added — full compliance review needed',
+          actions: [
+            { label: 'View Diff', icon: 'GitCompare' },
+            { label: 'Rollback to v4.6.2', icon: 'RotateCcw' },
+          ],
+        },
+        {
+          id: 'erp-rm-quality-cert',
+          title: 'Quality Certificate',
+          subtitle: 'Cryptographic attestation · v4.7.0',
+          icon: 'FileCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: 'Blocked', label: 'all gates failing', color: 'var(--red)' },
+          description: 'Cannot generate until migration integrity and security gate pass.',
+          statusLine: 'Resolve SAP migration failure and CVE first',
+          actions: [
+            { label: 'Generate & Sign', icon: 'FileCheck' },
+            { label: 'View Template', icon: 'Eye' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export { erpUpgradeQ2RMCards };
+export default erpUpgradeQ2RMCards;

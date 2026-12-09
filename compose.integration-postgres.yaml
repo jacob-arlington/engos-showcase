@@ -1,0 +1,38 @@
+# Disposable test-only stack: no host ports, deployment env, shared volumes or provider secrets.
+services:
+  postgres-pr4:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: engos_pr4_test
+      POSTGRES_USER: engos_pr4_test
+      POSTGRES_PASSWORD: fixture-only-not-production
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U engos_pr4_test -d engos_pr4_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    networks: [isolated]
+  pg-tests:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.tests
+    environment:
+      DATABASE_URL: postgresql+psycopg://engos_pr4_test:fixture-only-not-production@postgres-pr4/engos_pr4_test
+      ENGOS_POSTGRES_REGRESSION: '1'
+      PYTHONPATH: /app:/checks
+    volumes:
+      - ./backend/migrations:/app/migrations:ro
+      - ./backend/alembic.ini:/app/alembic.ini:ro
+      - ./scripts:/checks:ro
+    command: [python, /checks/test_postgres_integration_flow.py]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      postgres-pr4:
+        condition: service_healthy
+    networks: [isolated]
+networks:
+  isolated:
+    internal: true

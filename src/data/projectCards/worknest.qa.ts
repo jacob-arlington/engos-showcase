@@ -1,0 +1,202 @@
+import type { ProjectCardSet } from '../../types';
+
+const worknestQACards: ProjectCardSet = {
+  projectName: 'WorkNest',
+  sections: [
+    {
+      id: 'ur-qa-suite',
+      title: 'WorkNest — Test Suite',
+      cards: [
+        {
+          id: 'ur-qa-coverage',
+          title: 'Test Coverage',
+          subtitle: 'WorkNest · current sprint',
+          icon: 'CheckSquare',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '91%', label: 'pass rate', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Active test cases', value: '244' },
+            { label: 'Self-healed', value: '2' },
+            { label: 'Stale tests', value: '1' },
+          ],
+          statusLine: 'All runs green — above 90% threshold',
+          actions: [
+            { label: 'Coverage Map', icon: 'BarChart3' },
+            { label: 'Run Regression', icon: 'Play' },
+          ],
+        },
+        {
+          id: 'ur-qa-pipeline',
+          title: 'Pipeline Run History',
+          subtitle: 'WorkNest · last 24h',
+          icon: 'Activity',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '2', label: 'runs completed', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Regression suite', value: '244 passed ✓' },
+            { label: 'Smoke test', value: 'Passed ✓' },
+            { label: 'Self-healed steps', value: '2' },
+          ],
+          statusLine: 'All runs green — workspace API suite passing',
+          actions: [
+            { label: 'All Runs', icon: 'ScrollText' },
+            { label: 'Run Canary Smoke', icon: 'Play' },
+          ],
+        },
+        {
+          id: 'ur-qa-generation',
+          title: 'TC Generation Queue',
+          subtitle: 'AI-generated · WorkNest stories',
+          icon: 'Wand2',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '2', label: 'drafts pending' },
+          description: 'Generated for UR-3812, UR-3819.',
+          statusLine: 'LLM-as-Judge score 4.8/5.0 — high quality',
+          actions: [
+            { label: 'Review Batch', icon: 'Eye' },
+            { label: 'Approve All', icon: 'CheckCircle' },
+          ],
+        },
+        {
+          id: 'ur-qa-bdd',
+          title: 'BDD Scenarios',
+          subtitle: 'Gherkin · WorkNest stories',
+          icon: 'FileCode',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '21', label: 'active scenarios' },
+          extraRows: [
+            { label: 'Approved', value: '19' },
+            { label: 'Draft', value: '2' },
+            { label: 'Needs rework', value: '0' },
+          ],
+          statusLine: 'All scenarios approved — 2 new drafts in review',
+          actions: [
+            { label: 'Browse', icon: 'FolderOpen' },
+            { label: 'Generate', icon: 'Bot' },
+          ],
+        },
+        {
+          id: 'ur-qa-security',
+          title: 'Security Scan',
+          subtitle: 'SAST / SCA · WorkNest',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'critical CVEs', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Critical', value: '0 ✓' },
+            { label: 'Medium', value: '1' },
+            { label: 'Last scan', value: '1h ago' },
+          ],
+          statusLine: '1 medium finding — non-blocking, scheduled fix',
+          actions: [
+            { label: 'View Report', icon: 'Eye' },
+            { label: 'Schedule Fix', icon: 'Calendar' },
+          ],
+        },
+        {
+          id: 'ur-qa-gate',
+          title: 'Sprint QA Gate',
+          subtitle: 'WorkNest · Sprint 24',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'blockers', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Automated execution', value: '91% ✓' },
+            { label: 'Security scan', value: '0 critical ✓' },
+            { label: 'UAT sign-offs', value: 'All received ✓' },
+            { label: 'AC coverage', value: '85% ✓' },
+          ],
+          statusLine: 'All gates passing — ready to promote',
+          actions: [
+            { label: 'View Gate', icon: 'Eye' },
+            { label: 'Gate Report', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'ur-qa-story-pipeline',
+          title: 'Stories in QA',
+          subtitle: 'WorkNest · dev-complete stories',
+          icon: 'Layers',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '5', label: 'stories in QA' },
+          extraRows: [
+            { label: 'Active testing', value: '4' },
+            { label: 'Pending QA entry', value: '1' },
+            { label: 'Blocked from entry', value: '0' },
+          ],
+          statusLine: 'All stories flowing — QA queue on schedule for sprint goal',
+          actions: [
+            { label: 'QA Queue', icon: 'ListFilter', onClick: 'story-pipeline' },
+            { label: 'View Pipeline', icon: 'Eye', onClick: 'qa-pipeline' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ur-qa-defects',
+      title: 'Defects & Compliance',
+      cards: [
+        {
+          id: 'ur-qa-defects-card',
+          title: 'Open Defects',
+          subtitle: 'WorkNest · this sprint',
+          icon: 'Bug',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '3', label: 'open defects', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Critical', value: '0' },
+            { label: 'High', value: '0' },
+            { label: 'Medium', value: '2' },
+            { label: 'Low', value: '1' },
+          ],
+          statusLine: 'No high-severity defects — all within tolerance',
+          actions: [
+            { label: 'View Defects', icon: 'FileText' },
+            { label: 'Triage', icon: 'ListFilter' },
+          ],
+        },
+        {
+          id: 'ur-qa-traceability',
+          title: 'Test Traceability',
+          subtitle: 'Requirements → test cases',
+          icon: 'Link2',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '97%', label: 'traceability score', color: 'var(--green)' },
+          description: 'REQ → TC mapping across all WorkNest stories.',
+          statusLine: '1 requirement without linked test cases',
+          actions: [
+            { label: 'Trace Matrix', icon: 'Network' },
+            { label: 'Link Missing', icon: 'Link2' },
+          ],
+        },
+        {
+          id: 'ur-qa-ac-coverage',
+          title: 'AC Test Coverage',
+          subtitle: 'Acceptance criteria → test mapping',
+          icon: 'Target',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '85%', label: 'AC coverage', color: 'var(--green)' },
+          description: 'All stories above coverage threshold.',
+          statusLine: 'Coverage gate passing — ready for release',
+          actions: [
+            { label: 'Coverage Map', icon: 'BarChart3' },
+            { label: 'Generate Missing', icon: 'Wand2' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export { worknestQACards };
+export default worknestQACards;

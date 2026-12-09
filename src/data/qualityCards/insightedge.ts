@@ -1,0 +1,231 @@
+import type { ProjectCardSet } from '../../types';
+
+export const insightedgeQualityCards: ProjectCardSet = {
+  projectName: 'InsightEdge Engine',
+  sections: [
+    {
+      id: 'insightedge-testing',
+      title: '🧪 Testing & Coverage',
+      cards: [
+        {
+          id: 'se-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'InsightEdge test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '91%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '96%' },
+            { label: 'Integration', value: '85%' },
+          ],
+          statusLine: 'Target: 92%',
+          actions: [
+            { label: 'Coverage Report', icon: 'BarChart3' },
+            { label: 'Add Tests', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'se-test-execution',
+          title: 'Test Execution',
+          subtitle: 'InsightEdge CI/CD results',
+          icon: 'Play',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '94%', label: 'pass rate' },
+          extraRows: [
+            { label: 'Total Tests', value: '3,127' },
+            { label: 'Failed Tests', value: '18' },
+          ],
+          statusLine: '↑ 1% from last week',
+          actions: [
+            { label: 'Test Results', icon: 'FileText' },
+            { label: 'Re-run Failed', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'se-flaky-tests',
+          title: 'Flaky Tests',
+          subtitle: 'InsightEdge unstable tests',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '7', label: 'flaky tests' },
+          description: 'Tests failing intermittently. 3 tests quarantined.',
+          statusLine: '2 new this week',
+          actions: [
+            { label: 'Quarantine List', icon: 'ShieldAlert' },
+            { label: 'Fix Flakes', icon: 'Wrench' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-security',
+      title: '🔒 Security & Compliance',
+      cards: [
+        {
+          id: 'se-security-scan',
+          title: 'Security Scan',
+          subtitle: 'InsightEdge vulnerabilities',
+          icon: 'Shield',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '8', label: 'vulnerabilities' },
+          description: '2 high, 4 medium, 2 low priority. 1 blocking deployment.',
+          statusLine: '↑ 3 from last scan',
+          actions: [
+            { label: 'Security Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'se-compliance',
+          title: 'Compliance',
+          subtitle: 'InsightEdge regulatory status',
+          icon: 'CheckCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '97%', label: 'compliant' },
+          extraRows: [
+            { label: 'GDPR', value: '100%' },
+            { label: 'ISO 27001', value: '94%' },
+          ],
+          statusLine: 'SOX audit pending',
+          actions: [
+            { label: 'Compliance Dashboard', icon: 'BarChart3' },
+            { label: 'Audit Logs', icon: 'ScrollText' },
+          ],
+        },
+        {
+          id: 'se-access-control',
+          title: 'Access Control',
+          subtitle: 'InsightEdge permissions',
+          icon: 'Lock',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '1', label: 'violation' },
+          description: '1 permission misconfiguration in executive dashboard.',
+          statusLine: 'Last review: 1 day ago',
+          actions: [
+            { label: 'Access Review', icon: 'Eye' },
+            { label: 'Audit Log', icon: 'FileText' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-code-quality',
+      title: '💻 Code Quality',
+      cards: [
+        {
+          id: 'se-code-metrics',
+          title: 'Code Metrics',
+          subtitle: 'InsightEdge quality indicators',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'B+', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '2.8' },
+            { label: 'Duplication', value: '6.2%' },
+          ],
+          statusLine: '↑ 0.3 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3' },
+            { label: 'Refactor', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'se-static-analysis',
+          title: 'Static Analysis',
+          subtitle: 'InsightEdge code checks',
+          icon: 'Search',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '45', label: 'issues found' },
+          description: '12 critical, 18 major, 15 minor. 2 blocking merge.',
+          statusLine: '↑ 8 from last week',
+          actions: [
+            { label: 'Analysis Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Check' },
+          ],
+        },
+        {
+          id: 'se-performance',
+          title: 'Performance',
+          subtitle: 'InsightEdge runtime metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '89%', label: 'performance score' },
+          extraRows: [
+            { label: 'Load Time', value: '2.1s' },
+            { label: 'Memory Usage', value: '78%' },
+          ],
+          statusLine: 'Target: 92%',
+          actions: [
+            { label: 'Performance Report', icon: 'BarChart3' },
+            { label: 'Optimize', icon: 'Zap' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-monitoring',
+      title: '📊 Monitoring & Alerts',
+      cards: [
+        {
+          id: 'se-error-rates',
+          title: 'Error Rates',
+          subtitle: 'InsightEdge production monitoring',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '2.1%', label: 'error rate' },
+          description: 'Above acceptable threshold. 15 errors in last hour.',
+          statusLine: '↑ 0.8% from yesterday',
+          actions: [
+            { label: 'Error Dashboard', icon: 'BarChart3' },
+            { label: 'Investigate', icon: 'Search' },
+          ],
+        },
+        {
+          id: 'se-uptime',
+          title: 'Uptime',
+          subtitle: 'InsightEdge availability',
+          icon: 'Activity',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '99.5%', label: 'uptime' },
+          extraRows: [
+            { label: 'MTTR', value: '12 min' },
+            { label: 'Incidents', value: '3 this month' },
+          ],
+          statusLine: 'Target: 99.9%',
+          actions: [
+            { label: 'Uptime Report', icon: 'BarChart3' },
+            { label: 'Incident Log', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'se-alerts',
+          title: 'Active Alerts',
+          subtitle: 'InsightEdge notifications',
+          icon: 'Bell',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '5', label: 'active alerts' },
+          description: '2 critical, 2 warning, 1 info. Security alerts active.',
+          statusLine: '3 new today',
+          actions: [
+            { label: 'Alert Dashboard', icon: 'LayoutDashboard' },
+            { label: 'Acknowledge', icon: 'Check' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default insightedgeQualityCards;

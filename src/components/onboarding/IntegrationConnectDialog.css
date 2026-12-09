@@ -1,0 +1,76 @@
+﻿.ob-integration-overlay { position: fixed; inset: 0; z-index: 10002; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 16px; background: rgba(2,5,13,.78); backdrop-filter: blur(5px); }
+.ob-integration-dialog { width: min(700px, calc(100vw - 32px)); max-width: 100%; max-height: min(88vh, 900px); max-height: min(88dvh, 900px); min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(111,135,204,.24); border-radius: 18px; background: linear-gradient(180deg,#111d3b,#0a1226); box-shadow: 0 24px 80px rgba(0,0,0,.62); color: #dce6ff; }
+.ob-integration-header { display: flex; flex: 0 0 auto; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid rgba(111,135,204,.14); }
+.ob-integration-header h2 { margin: 0; color: #eff4ff; font-size: 1rem; }
+.ob-integration-header p,.ob-integration-message { margin: 7px 0 0; color: #91a2ca; font-size: .72rem; line-height: 1.5; }
+.ob-integration-close,.ob-integration-back { display: inline-flex; align-items: center; gap: 5px; border: 0; color: #98a9d1; background: transparent; cursor: pointer; }
+.ob-integration-body { flex: 1 1 auto; min-height: 0; padding: 18px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.ob-integration-loading { display: flex; align-items: center; gap: 10px; color: #aab9da; font-size: .8rem; }
+.ob-integration-provider-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.ob-integration-provider { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border: 1px solid rgba(111,135,204,.16); border-radius: 10px; color: #e0e9ff; background: rgba(20,33,64,.68); text-align: left; cursor: pointer; }
+.ob-integration-provider:hover { border-color: rgba(111,146,255,.58); background: rgba(37,55,101,.68); }
+.ob-integration-provider small { color: #8496bf; font-size: .62rem; text-transform: capitalize; }
+.ob-integration-provider.is-unavailable { color: #aab7d3; }
+.ob-integration-provider-status { margin-top: 4px; padding: 3px 7px; border: 1px solid rgba(111,135,204,.22); border-radius: 999px; color: #aebde0; font-size: .64rem; line-height: 1.2; }
+.ob-integration-provider-status.is-connected { border-color: rgba(74,196,130,.34); color: #64d69b; }
+.ob-integration-provider-status.is-ready-to-connect { border-color: rgba(111,146,255,.34); color: #9cb4ff; }
+.ob-integration-provider-status.is-reconnect-required { border-color: rgba(255,186,87,.34); color: #f1c178; }
+.ob-integration-provider-status.is-unavailable { border-color: rgba(153,169,203,.24); color: #9aa8c5; }
+.ob-integration-unavailable { padding: 16px; border: 1px solid rgba(153,169,203,.25); border-radius: 12px; background: rgba(11,19,39,.66); color: #aab8d6; }
+.ob-integration-unavailable strong { color: #dce6ff; }
+.ob-integration-unavailable p { margin: 8px 0 0; line-height: 1.55; }
+.ob-integration-fields { display: grid; gap: 12px; }
+.ob-integration-note-disclosure { margin-top: 12px; border: 1px solid rgba(111,135,204,.16); border-radius: 9px; background: rgba(7,13,29,.42); }
+.ob-integration-note-disclosure summary { padding: 10px 12px; color: #b8c8ec; font-size: .68rem; cursor: pointer; }
+.ob-integration-note-disclosure[open] summary { border-bottom: 1px solid rgba(111,135,204,.12); }
+.ob-integration-note-disclosure .ob-integration-message { margin: 0; padding: 10px 12px 12px; }
+.ob-integration-setup { display: grid; gap: 8px; margin-top: 12px; padding: 13px; border: 1px solid rgba(111,146,255,.24); border-radius: 10px; background: rgba(7,13,29,.48); color: #9eafd4; font-size: .68rem; line-height: 1.5; }
+.ob-integration-setup h3 { margin: 0; color: #dce6ff; font-size: .76rem; }
+.ob-integration-setup p { margin: 0; }
+.ob-integration-setup a { width: fit-content; color: #8daaff; text-decoration: underline; text-underline-offset: 2px; }
+.ob-integration-setup ol { display: grid; gap: 8px; margin: 2px 0; padding-left: 19px; }
+.ob-integration-setup li { padding-left: 2px; }
+.ob-integration-setup strong { color: #c9d6f5; }
+.ob-integration-setup code { color: #c9d6f5; font-family: ui-monospace,Consolas,monospace; font-size: .64rem; overflow-wrap: anywhere; }
+.ob-integration-setup-value { margin-top: 5px; padding: 8px; border: 1px solid rgba(111,135,204,.16); border-radius: 7px; background: rgba(3,8,20,.58); overflow-wrap: anywhere; }
+.ob-integration-field { display: grid; gap: 6px; color: #aebce0; font-size: .7rem; }
+.ob-integration-field input,.ob-integration-field textarea { width: 100%; box-sizing: border-box; padding: 10px 11px; border: 1px solid rgba(111,135,204,.2); border-radius: 8px; outline: none; color: #e3ebff; background: rgba(4,10,24,.7); font: inherit; font-size: .75rem; }
+.ob-integration-field input:focus,.ob-integration-field textarea:focus { border-color: #6f92ff; }
+.ob-integration-field textarea { resize: vertical; font-family: ui-monospace,Consolas,monospace; }
+.ob-integration-readonly { margin: 12px 0 0; padding: 9px 11px; border-left: 2px solid #6f92ff; color: #9badd4; background: rgba(111,146,255,.07); font-size: .67rem; line-height: 1.45; }
+.ob-integration-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 18px; }
+.ob-integration-primary,.ob-integration-secondary { min-height: 36px; display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 0 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .7rem; font-weight: 650; }
+.ob-integration-primary { border: 1px solid rgba(111,146,255,.4); color: #fff; background: #3d63c8; }
+.ob-integration-primary:disabled { opacity: .62; cursor: progress; }
+.ob-integration-secondary { border: 1px solid rgba(111,135,204,.16); color: #a9b8da; background: rgba(10,18,38,.7); }
+.ob-integration-success { display: flex; align-items: center; gap: 7px; color: #78dda4; font-size: .77rem; }
+.ob-integration-success strong { color: #d7e4ff; }
+.ob-integration-resources { display: grid; gap: 7px; max-height: 38vh; overflow: auto; margin-top: 14px; }
+.ob-integration-resource { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid rgba(111,135,204,.13); border-radius: 8px; background: rgba(7,13,29,.58); cursor: pointer; }
+.ob-integration-resource input { accent-color: #6f92ff; }
+.ob-integration-resource span { display: grid; gap: 3px; min-width: 0; }
+.ob-integration-resource strong { color: #d8e3ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .71rem; }
+.ob-integration-resource small { color: #8496bf; font-size: .61rem; }
+.ob-integration-resource-item { display: grid; gap: 5px; }
+.ob-integration-workflow { margin: 0 8px 5px; padding: 8px 10px; border: 1px solid rgba(111,135,204,.14); border-radius: 8px; background: rgba(7,13,29,.42); }
+.ob-integration-workflow summary { color: #becdf0; font-size: .66rem; cursor: pointer; }
+.ob-integration-workflow summary span { color: #8295be; }
+.ob-integration-workflow > p { margin: 6px 0 9px; color: #91a2ca; font-size: .62rem; line-height: 1.45; }
+.ob-integration-workflow-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.ob-integration-workflow-field { display: grid; gap: 4px; min-width: 0; color: #aebce0; font-size: .62rem; }
+.ob-integration-workflow-field textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 7px 8px; border: 1px solid rgba(111,135,204,.2); border-radius: 7px; outline: none; color: #e3ebff; background: rgba(4,10,24,.7); font: inherit; font-size: .65rem; }
+.ob-integration-workflow-field textarea:focus { border-color: #6f92ff; }
+.ob-integration-velocity-field { margin: 0 8px 7px; padding: 8px 10px; border: 1px solid rgba(111,135,204,.14); border-radius: 8px; background: rgba(7,13,29,.3); }
+.ob-integration-velocity-field select { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid rgba(111,135,204,.2); border-radius: 7px; color: #e3ebff; background: #0b142a; font: inherit; font-size: .68rem; }
+.ob-integration-velocity-field select:focus { border-color: #6f92ff; outline: none; }
+.ob-integration-velocity-field small { color: #91a2ca; font-size: .6rem; line-height: 1.4; }
+.ob-integration-error { flex: 0 0 auto; max-height: 18vh; overflow-y: auto; margin: 0 20px 18px; padding: 9px 11px; border: 1px solid rgba(239,100,116,.3); border-radius: 8px; color: #ff9da7; background: rgba(239,100,116,.08); font-size: .7rem; }
+@media (max-width: 600px) {
+  .ob-integration-overlay { align-items: flex-start; padding: 10px; }
+  .ob-integration-dialog { width: 100%; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); border-radius: 14px; }
+  .ob-integration-header { padding: 15px 16px; }
+  .ob-integration-body { padding: 14px 16px 16px; }
+  .ob-integration-error { margin: 0 16px 14px; }
+}
+.ob-spin { animation: ob-integration-spin 1s linear infinite; }
+@keyframes ob-integration-spin { to { transform: rotate(360deg); } }

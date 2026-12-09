@@ -1,0 +1,172 @@
+/* ── Panel shell ── */
+.timeline-panel {
+  border-radius: 22px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 36px);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* The shared .chrome rule is loaded later and otherwise reopens this panel's overflow. */
+.timeline-panel.chrome { overflow: hidden; }
+
+/* ── Header ── */
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(111,135,204,.08);
+  flex-shrink: 0;
+}
+
+.timeline-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-2);
+}
+
+.timeline-count {
+  font-size: .5625rem;
+  font-weight: 700;
+  color: var(--muted-2);
+  background: rgba(14,24,49,.7);
+  border: 1px solid rgba(111,135,204,.1);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* ── Scrollable list ── */
+.timeline-content {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 14px;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Single event row ── */
+.tl-event {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* ── Left column ── */
+.tl-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  align-self: stretch;
+}
+
+/* Icon circle */
+.tl-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(107, 91, 235, 0.13);
+  color: #8b7cf8;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="light"] .tl-icon {
+  background: rgba(107, 91, 235, 0.1);
+  color: #6b4ef5;
+}
+
+/* Amber tint for status changes */
+.tl-icon--status_change {
+  background: rgba(245, 176, 65, 0.14);
+  color: #f0aa35;
+}
+
+html[data-theme="light"] .tl-icon--status_change {
+  background: rgba(245, 176, 65, 0.12);
+  color: #c8831a;
+}
+
+/* Connector line */
+.tl-connector {
+  width: 1.5px;
+  flex: 1;
+  min-height: 18px;
+  background: rgba(111,135,204,.14);
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* ── Right column ── */
+.tl-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+  padding-bottom: 16px;
+  align-self: flex-start;
+}
+
+.tl-event.last .tl-body {
+  padding-bottom: 4px;
+}
+
+.tl-text {
+  margin: 0 0 3px;
+  font-size: .625rem;
+  line-height: 1.5;
+  color: var(--muted-2);
+  font-weight: 400;
+}
+
+.tl-actor {
+  font-weight: 500;
+  color: #b8c7e8;
+}
+
+html[data-theme="light"] .tl-actor {
+  color: #2d3a5e;
+}
+
+.tl-action {
+  font-weight: 400;
+  color: var(--muted-2);
+}
+
+.tl-subject {
+  font-weight: 500;
+  color: #a59ee8;
+}
+
+html[data-theme="light"] .tl-subject {
+  color: #5b37d9;
+}
+
+.tl-time {
+  font-size: .5rem;
+  color: var(--muted-2);
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+/* ── Hidden state ── */
+.timeline-panel--hidden {
+  overflow: hidden;
+  min-width: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}

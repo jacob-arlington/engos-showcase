@@ -1,0 +1,10 @@
+.evidence-report-dialog nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.evidence-report-dialog ul { padding-left: 20px; max-height: 260px; overflow: auto; }
+.evidence-report-dialog li { padding: 6px 0; font-size: .82rem; line-height: 1.6; }
+.evidence-report-dialog h3, .evidence-report-dialog h4 { overflow-wrap: anywhere; }
+.evidence-report-dialog article > section { border-top: 1px solid #3a4967; padding-top: 8px; margin-top: 20px; }
+.evidence-report-dialog dl > div { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 3fr); gap: 12px; padding: 6px 0; font-size: .8rem; }
+.evidence-report-dialog dd { margin: 0; overflow-wrap: anywhere; }
+.evidence-report-dialog article > button { margin: 4px 8px 4px 0; }
+.evidence-report-dialog details p { margin: 6px 0; }
+@media (max-width: 600px) { .evidence-report-dialog dl > div { grid-template-columns: 1fr; gap: 4px; } }

@@ -1,0 +1,177 @@
+import type { ProjectCardSet } from '../../types';
+
+const insightedgeCards: ProjectCardSet = {
+  projectName: 'InsightEdge Engine',
+  sections: [
+    {
+      id: 'insightedge-sprint',
+      title: 'Sprint 23 — InsightEdge Engine',
+      cards: [
+        {
+          id: 'se-story-pipeline',
+          title: 'Story Pipeline',
+          subtitle: 'Draft → Review → Ready',
+          icon: 'FileText',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '5', label: 'active stories' },
+          extraRows: [
+            { label: 'In Review', value: '2' },
+            { label: 'Blocked', value: '0' },
+          ],
+          statusLine: 'All stories on track',
+          actions: [
+            { label: 'View Queue', icon: 'ListFilter', onClick: 'story-pipeline' },
+            { label: 'New Story', icon: 'Plus', onClick: 'new-story' },
+          ],
+        },
+        {
+          id: 'se-completeness',
+          title: 'Completeness',
+          subtitle: 'AC coverage for InsightEdge',
+          icon: 'Target',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '91%', label: 'avg coverage' },
+          description: 'All stories above 60% threshold.',
+          statusLine: '↑ 4% from last sprint',
+          actions: [
+            { label: 'Details', icon: 'BarChart3', onClick: 'completeness-details' },
+            { label: 'Improve', icon: 'Sparkles', onClick: 'completeness-gaps' },
+          ],
+        },
+        {
+          id: 'se-compliance-tags',
+          title: 'Compliance Tags',
+          subtitle: 'Regulatory requirements',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '3', label: 'active tags' },
+          extraRows: [
+            { label: 'GDPR', value: '2' },
+            { label: 'ISO 27001', value: '1' },
+          ],
+          statusLine: 'All stories tagged',
+          actions: [
+            { label: 'Audit', icon: 'Search', onClick: 'gov-reports' },
+            { label: 'Tag All', icon: 'Tag', onClick: 'gov-improve' },
+          ],
+        },
+        {
+          id: 'se-ac-generator',
+          title: 'AC Generator',
+          subtitle: 'AI-generated acceptance criteria',
+          icon: 'Wand2',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '3', label: 'drafts ready' },
+          description: 'Pending BA approval before push.',
+          statusLine: '+1 generated this sprint',
+          actions: [
+            { label: 'Review', icon: 'Eye', onClick: 'ac-generator-review' },
+            { label: 'Batch Approve', icon: 'CheckCircle', onClick: 'ac-generator-batch' },
+          ],
+        },
+        {
+          id: 'se-bdd-scenarios',
+          title: 'BDD Scenarios',
+          subtitle: 'Gherkin feature files',
+          icon: 'FileCode',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '18', label: 'active scenarios' },
+          description: 'Linked to 5 story cards.',
+          statusLine: '2 scenarios need refinement',
+          actions: [
+            { label: 'Browse', icon: 'FolderOpen', onClick: 'bdd-scenarios' },
+            { label: 'Generate', icon: 'Bot', onClick: 'bdd-scenarios-generate' },
+          ],
+        },
+        {
+          id: 'se-push-to-board',
+          title: 'Push to Board',
+          subtitle: 'Sync stories to ADO',
+          icon: 'Upload',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '2', label: 'pending syncs' },
+          description: 'Stories approved but not yet pushed.',
+          statusLine: 'Last sync: 1 hour ago',
+          actions: [
+            { label: 'Sync All', icon: 'RefreshCw', onClick: 'board-sync' },
+            { label: 'Configure', icon: 'Settings', onClick: 'board-sync' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-evidence',
+      title: 'Evidence & Knowledge',
+      cards: [
+        {
+          id: 'se-freshness',
+          title: 'Freshness & Coverage',
+          subtitle: 'Requirements trace health',
+          icon: 'RefreshCw',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '93%', label: 'coverage score' },
+          description: 'BRs mapped to ACs for InsightEdge stories.',
+          statusLine: '↑ 3% since last assessment',
+          actions: [
+            { label: 'Scan', icon: 'Search', onClick: 'freshness-coverage-scan' },
+            { label: 'Report', icon: 'FileText', onClick: 'freshness-coverage-report' },
+          ],
+        },
+        {
+          id: 'se-meeting-intel',
+          title: 'Meeting Intelligence',
+          subtitle: 'Transcript analysis queue',
+          icon: 'Mic',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '1', label: 'pending transcript' },
+          description: 'InsightEdge architecture review recording.',
+          statusLine: 'Last processed: 30 min ago',
+          actions: [
+            { label: 'Process', icon: 'Play', onClick: 'meeting-intel-analyse' },
+            { label: 'Upload', icon: 'Upload', onClick: 'meeting-intel-upload' },
+          ],
+        },
+        {
+          id: 'se-domain-patterns',
+          title: 'Domain Patterns',
+          subtitle: 'Learned business rules',
+          icon: 'Brain',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '22', label: 'active rules' },
+          description: 'AI-extracted patterns from InsightEdge stories.',
+          statusLine: '+4 new patterns this sprint',
+          actions: [
+            { label: 'Browse', icon: 'FolderOpen', onClick: 'domain-patterns-browse' },
+            { label: 'Train', icon: 'BrainCircuit', onClick: 'domain-patterns-train' },
+          ],
+        },
+        {
+          id: 'se-dependency-graph',
+          title: 'Dependency Graph',
+          subtitle: 'Cross-project impact analysis',
+          icon: 'GitBranch',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'conflicts', color: 'var(--green)' },
+          highlightBox: { text: '✓ No cross-project conflicts detected.', color: 'green' },
+          actions: [
+            { label: 'Explore Graph', icon: 'Share2', onClick: 'dependency-graph-explore' },
+            { label: 'Monitor', icon: 'Eye', onClick: 'dependency-graph-monitor' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export { insightedgeCards };
+export default insightedgeCards;

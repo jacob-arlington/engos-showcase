@@ -1,0 +1,231 @@
+import type { ProjectCardSet } from '../../types';
+
+export const talentHubQualityCards: ProjectCardSet = {
+  projectName: 'SQ Talent Portal',
+  sections: [
+    {
+      id: 'talenthub-testing',
+      title: '🧪 Testing & Coverage',
+      cards: [
+        {
+          id: 'sqtp-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'SQ Talent Portal test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '95%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '98%' },
+            { label: 'Integration', value: '89%' },
+          ],
+          statusLine: 'Target: 95%',
+          actions: [
+            { label: 'Coverage Report', icon: 'BarChart3' },
+            { label: 'Add Tests', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'sqtp-test-execution',
+          title: 'Test Execution',
+          subtitle: 'SQ Talent Portal CI/CD results',
+          icon: 'Play',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '97%', label: 'pass rate' },
+          extraRows: [
+            { label: 'Total Tests', value: '4,892' },
+            { label: 'Failed Tests', value: '8' },
+          ],
+          statusLine: '↑ 2% from last week',
+          actions: [
+            { label: 'Test Results', icon: 'FileText' },
+            { label: 'Re-run Failed', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'sqtp-flaky-tests',
+          title: 'Flaky Tests',
+          subtitle: 'SQ Talent Portal unstable tests',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '2', label: 'flaky tests' },
+          description: 'Tests failing intermittently. 1 test quarantined.',
+          statusLine: 'Stable this week',
+          actions: [
+            { label: 'Quarantine List', icon: 'ShieldAlert' },
+            { label: 'Fix Flakes', icon: 'Wrench' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'talenthub-security',
+      title: '🔒 Security & Compliance',
+      cards: [
+        {
+          id: 'sqtp-security-scan',
+          title: 'Security Scan',
+          subtitle: 'SQ Talent Portal vulnerabilities',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '2', label: 'vulnerabilities' },
+          description: '1 medium, 1 low priority. Non-blocking.',
+          statusLine: '↓ 4 from last scan',
+          actions: [
+            { label: 'Security Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'sqtp-compliance',
+          title: 'Compliance',
+          subtitle: 'SQ Talent Portal regulatory status',
+          icon: 'CheckCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '99%', label: 'compliant' },
+          extraRows: [
+            { label: 'GDPR', value: '100%' },
+            { label: 'EEOC', value: '98%' },
+          ],
+          statusLine: 'All audits passing',
+          actions: [
+            { label: 'Compliance Dashboard', icon: 'BarChart3' },
+            { label: 'Audit Logs', icon: 'ScrollText' },
+          ],
+        },
+        {
+          id: 'sqtp-access-control',
+          title: 'Access Control',
+          subtitle: 'SQ Talent Portal permissions',
+          icon: 'Lock',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'violations' },
+          description: 'All permissions properly configured for HR roles.',
+          statusLine: 'Last review: 3 days ago',
+          actions: [
+            { label: 'Access Review', icon: 'Eye' },
+            { label: 'Audit Log', icon: 'FileText' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'talenthub-code-quality',
+      title: '💻 Code Quality',
+      cards: [
+        {
+          id: 'sqtp-code-metrics',
+          title: 'Code Metrics',
+          subtitle: 'SQ Talent Portal quality indicators',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '2.1' },
+            { label: 'Duplication', value: '3.8%' },
+          ],
+          statusLine: '↑ 0.2 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3' },
+            { label: 'Refactor', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'sqtp-static-analysis',
+          title: 'Static Analysis',
+          subtitle: 'SQ Talent Portal code checks',
+          icon: 'Search',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '18', label: 'issues found' },
+          description: '5 critical, 8 major, 5 minor. None blocking merge.',
+          statusLine: '↓ 12 from last week',
+          actions: [
+            { label: 'Analysis Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Check' },
+          ],
+        },
+        {
+          id: 'sqtp-performance',
+          title: 'Performance',
+          subtitle: 'SQ Talent Portal runtime metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '96%', label: 'performance score' },
+          extraRows: [
+            { label: 'Load Time', value: '1.4s' },
+            { label: 'Memory Usage', value: '65%' },
+          ],
+          statusLine: 'Target: 95%',
+          actions: [
+            { label: 'Performance Report', icon: 'BarChart3' },
+            { label: 'Optimize', icon: 'Zap' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'talenthub-monitoring',
+      title: '📊 Monitoring & Alerts',
+      cards: [
+        {
+          id: 'sqtp-error-rates',
+          title: 'Error Rates',
+          subtitle: 'SQ Talent Portal production monitoring',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0.8%', label: 'error rate' },
+          description: 'Within acceptable threshold. 4 errors in last hour.',
+          statusLine: '↓ 0.2% from yesterday',
+          actions: [
+            { label: 'Error Dashboard', icon: 'BarChart3' },
+            { label: 'Investigate', icon: 'Search' },
+          ],
+        },
+        {
+          id: 'sqtp-uptime',
+          title: 'Uptime',
+          subtitle: 'SQ Talent Portal availability',
+          icon: 'Activity',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '99.9%', label: 'uptime' },
+          extraRows: [
+            { label: 'MTTR', value: '6 min' },
+            { label: 'Incidents', value: '1 this month' },
+          ],
+          statusLine: 'Target: 99.9%',
+          actions: [
+            { label: 'Uptime Report', icon: 'BarChart3' },
+            { label: 'Incident Log', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'sqtp-alerts',
+          title: 'Active Alerts',
+          subtitle: 'SQ Talent Portal notifications',
+          icon: 'Bell',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '1', label: 'active alert' },
+          description: '1 info alert. No critical or warning alerts.',
+          statusLine: 'Stable this week',
+          actions: [
+            { label: 'Alert Dashboard', icon: 'LayoutDashboard' },
+            { label: 'Acknowledge', icon: 'Check' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default talentHubQualityCards;

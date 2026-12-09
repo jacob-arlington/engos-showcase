@@ -1,0 +1,91 @@
+.app-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 84px 342px minmax(0,1fr) 342px;
+  grid-template-areas: "sidebar chat main timeline";
+  gap: 14px;
+  padding: 18px;
+  align-items: stretch;
+  transition: grid-template-columns 240ms ease;
+}
+
+.app-shell.chat-hidden {
+  grid-template-columns: 84px 0 minmax(0,1fr) 342px;
+}
+
+.app-shell.chat-hidden .main-panel {
+  margin-left: -14px;
+}
+
+.app-shell.timeline-hidden {
+  grid-template-columns: 84px 342px minmax(0,1fr) 0;
+}
+
+.app-shell.timeline-hidden .main-panel {
+  margin-right: -14px;
+}
+
+.app-shell.sidebar-expanded {
+  grid-template-columns: fit-content(200px) 342px minmax(0,1fr) 342px;
+}
+
+.app-shell.sidebar-expanded.chat-hidden {
+  grid-template-columns: fit-content(200px) 0 minmax(0,1fr) 342px;
+}
+
+.app-shell.sidebar-expanded.timeline-hidden {
+  grid-template-columns: fit-content(200px) 342px minmax(0,1fr) 0;
+}
+
+.app-shell.sidebar-expanded.chat-hidden.timeline-hidden {
+  grid-template-columns: fit-content(200px) 0 minmax(0,1fr) 0;
+}
+
+.app-shell.chat-hidden.timeline-hidden {
+  grid-template-columns: 84px 0 minmax(0,1fr) 0;
+}
+
+.sidebar  { grid-area: sidebar; }
+.chat-panel { grid-area: chat; }
+.main-panel { grid-area: main; }
+.timeline-panel { grid-area: timeline; }
+
+.chrome {
+  background: var(--chrome-bg);
+  border: 1px solid rgba(120,146,208,.12);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: visible;
+}
+
+.chrome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right,rgba(84,116,216,.12),transparent 28%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.sidebar.chrome::before { display: none; }
+
+.main-panel {
+  border-radius: 22px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 36px);
+  overflow-y: auto;
+  transition: margin-left 240ms ease;
+}
+
+.view-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+html[data-theme="light"] .chrome {
+  background: var(--chrome-bg);
+  border-color: rgba(90,110,190,.12);
+  box-shadow: 0 8px 32px rgba(40,70,160,.07);
+}

@@ -1,0 +1,66 @@
+.chat-panel {
+  border-radius: 22px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 36px);
+  overflow-y: auto;
+  gap: 0;
+}
+
+.chat-content { flex: 1; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+
+.chat-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chat-toolbar { display: flex; align-items: center; gap: 6px; }
+.chat-tool-btn { height: 30px; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 9px; border: 1px solid rgba(111,135,204,.18); background: rgba(18,28,54,.8); color: #aab9de; cursor: pointer; font: inherit; font-size: .625rem; white-space: nowrap; }
+.chat-tool-btn:hover, .chat-tool-btn.active { color: #eef3ff; background: rgba(49,68,124,.7); }
+.chat-current-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: 4px 0 10px; }
+.chat-mode-btn { align-self: flex-start; margin: 0 0 10px; border: 0; background: transparent; color: var(--blue); cursor: pointer; font: inherit; font-size: .6875rem; padding: 0; }
+.chat-history { flex: 0 0 auto; max-height: 210px; overflow-y: auto; margin-bottom: 10px; padding: 8px; border: 1px solid rgba(111,135,204,.15); border-radius: 12px; background: rgba(9,18,38,.85); }
+.chat-history-label { color: var(--muted-2); font-size: .625rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; padding: 4px 6px 8px; }
+.chat-history-empty { color: var(--muted); font-size: .6875rem; padding: 7px 6px; }
+.chat-history-search { display: flex; gap: 6px; margin-bottom: 6px; }
+.chat-history-search input { min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 6px; background: var(--bg); color: var(--text); font: inherit; font-size: .6875rem; }
+.chat-history-search button { border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: .6875rem; cursor: pointer; }
+.chat-history-item { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; border: 0; border-radius: 8px; padding: 8px; background: transparent; color: #aab9de; font: inherit; font-size: .6875rem; cursor: pointer; }
+.chat-history-item:hover, .chat-history-item.active { background: rgba(49,68,124,.65); color: #eef3ff; }
+html[data-theme="light"] .chat-tool-btn { background: #edf1fc; color: #3a4a7a; }
+html[data-theme="light"] .chat-tool-btn:hover, html[data-theme="light"] .chat-tool-btn.active { background: #dce6ff; color: #1a2240; }
+html[data-theme="light"] .chat-history { background: #f7f9ff; border-color: rgba(90,110,190,.16); }
+html[data-theme="light"] .chat-history-item { color: #3a4a7a; }
+html[data-theme="light"] .chat-history-item:hover, html[data-theme="light"] .chat-history-item.active { background: #e1e9ff; color: #1a2240; }
+
+.lbl { font-size: .6875rem; font-weight: 700; color: var(--muted-2); text-transform: uppercase; letter-spacing: .1em; }
+.chat-sub { font-size: .6875rem; color: var(--muted); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.soft-pill { font-size: .5625rem; padding: 4px 10px; border-radius: 999px; background: rgba(18,28,54,.95); border: 1px solid rgba(111,135,204,.14); color: #8291be; }
+
+.chat-messages { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.message { padding: 10px 12px; border-radius: 14px; font-size: .75rem; line-height: 1.55; }
+.message.bot { background: rgba(14,24,49,.98); border: 1px solid rgba(111,135,204,.09); color: #c8d4f0; }
+.message.user { background: linear-gradient(180deg,#4c66cc,#3a52b0); color: #fff; border-radius: 14px 14px 4px 14px; }
+
+.composer { margin-top: auto; border-radius: 16px; background: rgba(11,18,38,.92); border: 1px solid rgba(111,135,204,.1); padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 8px; }
+.composer textarea { width: 100%; min-height: 40px; max-height: 40px; resize: none; border: none; outline: none; background: transparent; color: #dfe8ff; font: inherit; font-size: .75rem; line-height: 1.5; overflow: hidden; transition: min-height .2s ease, max-height .2s ease; }
+.composer textarea::placeholder { color: rgba(74,106,170,.45); }
+.composer textarea:focus { min-height: 56px; max-height: 56px; }
+.composer-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 2px; }
+.composer-left, .composer-right { display: flex; align-items: center; gap: 8px; }
+.composer-right { margin-left: auto; }
+.chat-panel .role-dropdown { max-height: min(390px, 55vh); overflow-y: auto; }
+.composer-add, .composer-mic, .composer-send { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: transparent; border: none; color: #5a6a8a; cursor: pointer; transition: all .15s; }
+.composer-add:hover, .composer-mic:hover, .composer-send:not(:disabled):hover { color: #8ea0cd; }
+
+html[data-theme="light"] .composer { background: rgba(237,241,252,.92); border-color: rgba(90,110,190,.12); }
+html[data-theme="light"] .composer textarea { color: #1a2240; }
+html[data-theme="light"] .composer-add, html[data-theme="light"] .composer-mic, html[data-theme="light"] .composer-send { color: #3a4a7a; }
+html[data-theme="light"] .composer-add:hover, html[data-theme="light"] .composer-mic:hover, html[data-theme="light"] .composer-send:not(:disabled):hover { color: #5a6a8a; }
+html[data-theme="light"] .message.bot { background: #edf1fc; border-color: rgba(90,110,190,.1); color: #1a2240; }
+html[data-theme="light"] .soft-pill { background: rgba(225,232,255,.9); border-color: rgba(90,110,190,.12); color: #3a4a7a; }
+
+.chat-panel--hidden { overflow: hidden; min-width: 0; pointer-events: none; }
+
+.quick-stack { display: flex; flex-direction: column; gap: 4px; }
+.quick-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 10px; background: rgba(14,24,49,.7); border: 1px solid rgba(111,135,204,.1); color: #8291be; font-size: .6875rem; cursor: pointer; text-align: left; transition: background .15s, border-color .15s; }
+.quick-item:hover { background: rgba(20,34,68,.9); border-color: rgba(111,146,255,.25); color: #c8d4f0; }

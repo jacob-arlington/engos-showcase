@@ -1,0 +1,231 @@
+import type { ProjectCardSet } from '../../types';
+
+export const erpUpgradeQ2QualityCards: ProjectCardSet = {
+  projectName: 'ERP Upgrade Q2',
+  sections: [
+    {
+      id: 'erpupgradeq2-testing',
+      title: '🧪 Testing & Coverage',
+      cards: [
+        {
+          id: 'euq2-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'ERP Upgrade Q2 test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '82%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '88%' },
+            { label: 'Integration', value: '71%' },
+          ],
+          statusLine: 'Target: 85%',
+          actions: [
+            { label: 'Coverage Report', icon: 'BarChart3' },
+            { label: 'Add Tests', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'euq2-test-execution',
+          title: 'Test Execution',
+          subtitle: 'ERP Upgrade Q2 CI/CD results',
+          icon: 'Play',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '88%', label: 'pass rate' },
+          extraRows: [
+            { label: 'Total Tests', value: '1,934' },
+            { label: 'Failed Tests', value: '45' },
+          ],
+          statusLine: '↓ 3% from last week',
+          actions: [
+            { label: 'Test Results', icon: 'FileText' },
+            { label: 'Re-run Failed', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'euq2-flaky-tests',
+          title: 'Flaky Tests',
+          subtitle: 'ERP Upgrade Q2 unstable tests',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '15', label: 'flaky tests' },
+          description: 'Tests failing intermittently. 7 tests quarantined.',
+          statusLine: '5 new this week',
+          actions: [
+            { label: 'Quarantine List', icon: 'ShieldAlert' },
+            { label: 'Fix Flakes', icon: 'Wrench' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erpupgradeq2-security',
+      title: '🔒 Security & Compliance',
+      cards: [
+        {
+          id: 'euq2-security-scan',
+          title: 'Security Scan',
+          subtitle: 'ERP Upgrade Q2 vulnerabilities',
+          icon: 'Shield',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '18', label: 'vulnerabilities' },
+          description: '5 high, 8 medium, 5 low priority. 3 blocking deployment.',
+          statusLine: '↑ 7 from last scan',
+          actions: [
+            { label: 'Security Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'euq2-compliance',
+          title: 'Compliance',
+          subtitle: 'ERP Upgrade Q2 regulatory status',
+          icon: 'CheckCircle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '89%', label: 'compliant' },
+          extraRows: [
+            { label: 'GDPR', value: '95%' },
+            { label: 'SOX', value: '82%' },
+          ],
+          statusLine: 'SOX compliance gaps identified',
+          actions: [
+            { label: 'Compliance Dashboard', icon: 'BarChart3' },
+            { label: 'Audit Logs', icon: 'ScrollText' },
+          ],
+        },
+        {
+          id: 'euq2-access-control',
+          title: 'Access Control',
+          subtitle: 'ERP Upgrade Q2 permissions',
+          icon: 'Lock',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '4', label: 'violations' },
+          description: 'Financial data access permissions need review.',
+          statusLine: 'Last review: 5 days ago',
+          actions: [
+            { label: 'Access Review', icon: 'Eye' },
+            { label: 'Audit Log', icon: 'FileText' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erpupgradeq2-code-quality',
+      title: '💻 Code Quality',
+      cards: [
+        {
+          id: 'euq2-code-metrics',
+          title: 'Code Metrics',
+          subtitle: 'ERP Upgrade Q2 quality indicators',
+          icon: 'Code',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: 'C+', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '4.2' },
+            { label: 'Duplication', value: '12.3%' },
+          ],
+          statusLine: '↓ 0.5 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3' },
+            { label: 'Refactor', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'euq2-static-analysis',
+          title: 'Static Analysis',
+          subtitle: 'ERP Upgrade Q2 code checks',
+          icon: 'Search',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '89', label: 'issues found' },
+          description: '28 critical, 35 major, 26 minor. 8 blocking merge.',
+          statusLine: '↑ 22 from last week',
+          actions: [
+            { label: 'Analysis Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Check' },
+          ],
+        },
+        {
+          id: 'euq2-performance',
+          title: 'Performance',
+          subtitle: 'ERP Upgrade Q2 runtime metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '76%', label: 'performance score' },
+          extraRows: [
+            { label: 'Load Time', value: '4.1s' },
+            { label: 'Memory Usage', value: '89%' },
+          ],
+          statusLine: 'Target: 85%',
+          actions: [
+            { label: 'Performance Report', icon: 'BarChart3' },
+            { label: 'Optimize', icon: 'Zap' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'erpupgradeq2-monitoring',
+      title: '📊 Monitoring & Alerts',
+      cards: [
+        {
+          id: 'euq2-error-rates',
+          title: 'Error Rates',
+          subtitle: 'ERP Upgrade Q2 production monitoring',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '4.8%', label: 'error rate' },
+          description: 'Significantly above threshold. 38 errors in last hour.',
+          statusLine: '↑ 2.1% from yesterday',
+          actions: [
+            { label: 'Error Dashboard', icon: 'BarChart3' },
+            { label: 'Investigate', icon: 'Search' },
+          ],
+        },
+        {
+          id: 'euq2-uptime',
+          title: 'Uptime',
+          subtitle: 'ERP Upgrade Q2 availability',
+          icon: 'Activity',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '97.2%', label: 'uptime' },
+          extraRows: [
+            { label: 'MTTR', value: '35 min' },
+            { label: 'Incidents', value: '12 this month' },
+          ],
+          statusLine: 'Target: 99.5%',
+          actions: [
+            { label: 'Uptime Report', icon: 'BarChart3' },
+            { label: 'Incident Log', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'euq2-alerts',
+          title: 'Active Alerts',
+          subtitle: 'ERP Upgrade Q2 notifications',
+          icon: 'Bell',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '12', label: 'active alerts' },
+          description: '5 critical, 4 warning, 3 info. Multiple system alerts.',
+          statusLine: '7 new today',
+          actions: [
+            { label: 'Alert Dashboard', icon: 'LayoutDashboard' },
+            { label: 'Acknowledge', icon: 'Check' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default erpUpgradeQ2QualityCards;

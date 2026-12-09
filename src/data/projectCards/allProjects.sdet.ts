@@ -1,0 +1,181 @@
+import type { ProjectCardSet } from '../../types';
+
+export const allProjectsSDETCards: ProjectCardSet = {
+  projectName: 'All Projects',
+  sections: [
+    {
+      id: 'sdet-automation-suite',
+      title: 'Automation Suite & CI',
+      cards: [
+        {
+          id: 'sdet-automation-coverage',
+          title: 'Automation Coverage',
+          subtitle: 'QA-approved RI cases with passing linked automation evidence',
+          icon: 'Bot',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '87%', label: 'automated', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Total test cases', value: '1,240' },
+            { label: 'Automated', value: '1,079' },
+            { label: 'Manual-only', value: '161' },
+          ],
+          statusLine: 'ERP Upgrade Q2 at 52% — dragging portfolio average',
+          actions: [
+            { label: 'Coverage Map', icon: 'BarChart3' },
+            { label: 'Generate Scripts', icon: 'Bot' },
+          ],
+        },
+        {
+          id: 'sdet-script-generation',
+          title: 'Script Generation Queue',
+          subtitle: 'Persisted framework-specific generation jobs',
+          icon: 'Wand2',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '14', label: 'scripts pending' },
+          description: 'Playwright · Cypress · JUnit — LLM-as-Judge score 4.6/5.0',
+          statusLine: '14 scripts queued across 4 projects — ready for review',
+          actions: [
+            { label: 'Review Batch', icon: 'Eye' },
+            { label: 'Approve All', icon: 'CheckCircle' },
+          ],
+        },
+        {
+          id: 'sdet-ci-status',
+          title: 'CI Pipeline Status',
+          subtitle: 'GitHub Actions / Jenkins · all projects',
+          icon: 'Activity',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '5/6', label: 'pipelines healthy' },
+          extraRows: [
+            { label: 'FlowLine', value: 'Green ✓' },
+            { label: 'WorkNest', value: 'Green ✓' },
+            { label: 'ERP Upgrade Q2', value: 'Red — SAP step failing' },
+          ],
+          statusLine: 'ERP SAP integration step failing — 49 tests blocked',
+          highlightBox: { text: '⚠ ERP Upgrade Q2 CI blocked — SAP module automation scripts timing out in pre-prod', color: 'amber' },
+          actions: [
+            { label: 'View Pipelines', icon: 'ScrollText' },
+            { label: 'Trigger Build', icon: 'Play' },
+          ],
+        },
+        {
+          id: 'sdet-flaky-register',
+          title: 'Flaky Test Register',
+          subtitle: 'Non-deterministic failures · all projects',
+          icon: 'Shuffle',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '7', label: 'flaky tests', color: 'var(--amber)' },
+          extraRows: [
+            { label: 'FlowLine', value: '2 (timing)' },
+            { label: 'InsightEdge', value: '3 (async mock)' },
+            { label: 'ERP Upgrade Q2', value: '2 (SAP timeout)' },
+          ],
+          statusLine: 'Flake rate 0.6% — within 1% policy threshold',
+          actions: [
+            { label: 'Browse Flaky', icon: 'FolderOpen' },
+            { label: 'Auto-stabilise', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'sdet-self-healing',
+          title: 'Self-Healing Activity',
+          subtitle: 'Auto-updated selectors & assertions',
+          icon: 'RefreshCw',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '11', label: 'healed this sprint' },
+          description: '11 scripts auto-updated after UI or API contract changes.',
+          statusLine: 'Self-heal success rate 91% — 1 manual fix required',
+          actions: [
+            { label: 'Healing Log', icon: 'ScrollText' },
+            { label: 'Review Failed', icon: 'Eye' },
+          ],
+        },
+        {
+          id: 'sdet-framework-health',
+          title: 'Framework Health',
+          subtitle: 'Playwright · Cypress · JUnit versions',
+          icon: 'Layers',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '3/3', label: 'frameworks up-to-date' },
+          extraRows: [
+            { label: 'Playwright', value: 'v1.44.0 ✓' },
+            { label: 'Cypress', value: 'v13.8.1 ✓' },
+            { label: 'JUnit', value: 'v5.10.2 ✓' },
+          ],
+          statusLine: 'All frameworks current — no deprecation warnings',
+          actions: [
+            { label: 'Config Review', icon: 'Settings' },
+            { label: 'Upgrade Check', icon: 'ArrowUpRight' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sdet-coverage-analysis',
+      title: 'Coverage & Performance',
+      cards: [
+        {
+          id: 'sdet-coverage-map',
+          title: 'Automation Coverage Map',
+          subtitle: 'RI case → approved script → exact JUnit outcome',
+          icon: 'Target',
+          iconColor: 'accent-amber',
+          span: 4,
+          metric: { value: '6', label: 'gaps identified', color: 'var(--amber)' },
+          description: 'ERP SAP financial module (0%), TalentHub shortlisting flows (32%) are critical gaps.',
+          statusLine: '6 stories with <30% automation — generation queued',
+          actions: [
+            { label: 'Coverage Map', icon: 'BarChart3' },
+            { label: 'Generate Missing', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'sdet-execution-perf',
+          title: 'Execution Performance',
+          subtitle: 'Suite runtime trends',
+          icon: 'Zap',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '4m 12s', label: 'avg suite runtime', color: 'var(--green)' },
+          extraRows: [
+            { label: 'Parallelism', value: '8 workers' },
+            { label: 'Slowest suite', value: 'ERP regression 18m' },
+            { label: 'P95 execution', value: '6m 44s' },
+          ],
+          statusLine: 'ERP suite slowest — SAP timeout adds 14m overhead',
+          actions: [
+            { label: 'Performance Report', icon: 'FileText' },
+            { label: 'Tune Workers', icon: 'Settings' },
+          ],
+        },
+        {
+          id: 'sdet-script-review',
+          title: 'Script Review Queue',
+          subtitle: 'Current automation drafts awaiting a QA decision',
+          icon: 'ListChecks',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '4', label: 'reviews pending' },
+          extraRows: [
+            { label: 'SC-2241', value: 'Playwright — FlowLine' },
+            { label: 'SC-2238', value: 'Cypress — WorkNest' },
+            { label: 'SC-2230', value: 'JUnit — ERP Upgrade' },
+          ],
+          statusLine: '4 scripts awaiting your sign-off',
+          actions: [
+            { label: 'Review All', icon: 'FileText' },
+            { label: 'Approve Batch', icon: 'CheckCircle' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default allProjectsSDETCards;

@@ -1,0 +1,231 @@
+import type { ProjectCardSet } from '../../types';
+
+export const flowlineQualityCards: ProjectCardSet = {
+  projectName: 'FlowLine',
+  sections: [
+    {
+      id: 'flowline-testing',
+      title: '🧪 Testing & Coverage',
+      cards: [
+        {
+          id: 'fp-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'FlowLine test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '89%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '94%' },
+            { label: 'Integration', value: '81%' },
+          ],
+          statusLine: 'Target: 90%',
+          actions: [
+            { label: 'Coverage Report', icon: 'BarChart3' },
+            { label: 'Add Tests', icon: 'Plus' },
+          ],
+        },
+        {
+          id: 'fp-test-execution',
+          title: 'Test Execution',
+          subtitle: 'FlowLine CI/CD results',
+          icon: 'Play',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '96%', label: 'pass rate' },
+          extraRows: [
+            { label: 'Total Tests', value: '2,341' },
+            { label: 'Failed Tests', value: '12' },
+          ],
+          statusLine: '↑ 2% from last week',
+          actions: [
+            { label: 'Test Results', icon: 'FileText' },
+            { label: 'Re-run Failed', icon: 'RefreshCw' },
+          ],
+        },
+        {
+          id: 'fp-flaky-tests',
+          title: 'Flaky Tests',
+          subtitle: 'FlowLine unstable tests',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '5', label: 'flaky tests' },
+          description: 'Tests failing intermittently. 2 tests quarantined.',
+          statusLine: '1 new this week',
+          actions: [
+            { label: 'Quarantine List', icon: 'ShieldAlert' },
+            { label: 'Fix Flakes', icon: 'Wrench' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowline-security',
+      title: '🔒 Security & Compliance',
+      cards: [
+        {
+          id: 'fp-security-scan',
+          title: 'Security Scan',
+          subtitle: 'FlowLine vulnerabilities',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '3', label: 'vulnerabilities' },
+          description: '1 high, 2 medium priority. All non-blocking.',
+          statusLine: '↓ 2 from last scan',
+          actions: [
+            { label: 'Security Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Wand2' },
+          ],
+        },
+        {
+          id: 'fp-compliance',
+          title: 'Compliance',
+          subtitle: 'FlowLine regulatory status',
+          icon: 'CheckCircle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '98%', label: 'compliant' },
+          extraRows: [
+            { label: 'GDPR', value: '100%' },
+            { label: 'SOX', value: '96%' },
+          ],
+          statusLine: 'All audits passing',
+          actions: [
+            { label: 'Compliance Dashboard', icon: 'BarChart3' },
+            { label: 'Audit Logs', icon: 'ScrollText' },
+          ],
+        },
+        {
+          id: 'fp-access-control',
+          title: 'Access Control',
+          subtitle: 'FlowLine permissions',
+          icon: 'Lock',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '0', label: 'violations' },
+          description: 'All permissions properly configured.',
+          statusLine: 'Last review: 3 days ago',
+          actions: [
+            { label: 'Access Review', icon: 'Eye' },
+            { label: 'Audit Log', icon: 'FileText' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowline-code-quality',
+      title: '💻 Code Quality',
+      cards: [
+        {
+          id: 'fp-code-metrics',
+          title: 'Code Metrics',
+          subtitle: 'FlowLine quality indicators',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '2.2' },
+            { label: 'Duplication', value: '4.1%' },
+          ],
+          statusLine: '↑ 0.5 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3' },
+            { label: 'Refactor', icon: 'Wrench' },
+          ],
+        },
+        {
+          id: 'fp-static-analysis',
+          title: 'Static Analysis',
+          subtitle: 'FlowLine code checks',
+          icon: 'Search',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '23', label: 'issues found' },
+          description: '8 critical, 12 major, 3 minor. None blocking merge.',
+          statusLine: '↓ 15 from last week',
+          actions: [
+            { label: 'Analysis Report', icon: 'FileText' },
+            { label: 'Fix Issues', icon: 'Check' },
+          ],
+        },
+        {
+          id: 'fp-performance',
+          title: 'Performance',
+          subtitle: 'FlowLine runtime metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '94%', label: 'performance score' },
+          extraRows: [
+            { label: 'Load Time', value: '1.8s' },
+            { label: 'Memory Usage', value: '72%' },
+          ],
+          statusLine: 'Target: 95%',
+          actions: [
+            { label: 'Performance Report', icon: 'BarChart3' },
+            { label: 'Optimize', icon: 'Zap' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowline-monitoring',
+      title: '📊 Monitoring & Alerts',
+      cards: [
+        {
+          id: 'fp-error-rates',
+          title: 'Error Rates',
+          subtitle: 'FlowLine production monitoring',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '1.2%', label: 'error rate' },
+          description: 'Within acceptable threshold. 8 errors in last hour.',
+          statusLine: '↓ 0.3% from yesterday',
+          actions: [
+            { label: 'Error Dashboard', icon: 'BarChart3' },
+            { label: 'Investigate', icon: 'Search' },
+          ],
+        },
+        {
+          id: 'fp-uptime',
+          title: 'Uptime',
+          subtitle: 'FlowLine availability',
+          icon: 'Activity',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '99.8%', label: 'uptime' },
+          extraRows: [
+            { label: 'MTTR', value: '8 min' },
+            { label: 'Incidents', value: '1 this month' },
+          ],
+          statusLine: 'Target: 99.9%',
+          actions: [
+            { label: 'Uptime Report', icon: 'BarChart3' },
+            { label: 'Incident Log', icon: 'FileText' },
+          ],
+        },
+        {
+          id: 'fp-alerts',
+          title: 'Active Alerts',
+          subtitle: 'FlowLine notifications',
+          icon: 'Bell',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '2', label: 'active alerts' },
+          description: '1 warning, 1 info. No critical alerts.',
+          statusLine: '1 new today',
+          actions: [
+            { label: 'Alert Dashboard', icon: 'LayoutDashboard' },
+            { label: 'Acknowledge', icon: 'Check' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default flowlineQualityCards;

@@ -1,0 +1,7 @@
+.api-seed-status {
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  padding: 0 0 12px;
+  text-align: right;
+}

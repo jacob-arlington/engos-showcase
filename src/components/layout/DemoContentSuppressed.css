@@ -1,0 +1,195 @@
+.demo-content-cleared :where(*) {
+  visibility: hidden !important;
+}
+
+.demo-content-cleared .view,
+.demo-content-cleared .card,
+.demo-content-cleared .card-head,
+.demo-content-cleared .card-title,
+.demo-content-cleared .section-lbl,
+.demo-content-cleared .section-lbl * {
+  visibility: visible !important;
+}
+
+/* Keep metric labels and slots, but never display fixture values. */
+.demo-content-cleared .metric-row,
+.demo-content-cleared .metric-fade,
+.demo-content-cleared .line-item,
+.demo-content-cleared .line-item > :first-child {
+  visibility: visible !important;
+}
+
+.demo-content-cleared .metric-main {
+  color: var(--muted-2, #8291be) !important;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .line-item > :last-child {
+  color: var(--muted-2, #8291be) !important;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .card {
+  position: relative;
+  cursor: default !important;
+}
+
+/* Retain the card shell and a single N/A slot without blank fixture-sized bodies. */
+.demo-content-cleared .card > :not(.card-head):not(.metric-row),
+.demo-content-cleared .card-sub {
+  display: none !important;
+}
+
+.demo-content-cleared .card > .metric-row {
+  margin-top: 4px !important;
+}
+
+.demo-content-cleared .demo-content-disabled {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-content-cleared .ps-view,
+.demo-content-cleared .ps-topbar,
+.demo-content-cleared .ps-topbar-left,
+.demo-content-cleared .ps-page-lbl,
+.demo-content-cleared .ps-page-title,
+.demo-content-cleared .ps-sections,
+.demo-content-cleared .ps-section,
+.demo-content-cleared .ps-section-head,
+.demo-content-cleared .ps-section-text,
+.demo-content-cleared .ps-section-title,
+.demo-content-cleared .ps-section-icon,
+.demo-content-cleared .ps-section-icon *,
+.demo-content-cleared .ps-section-sub,
+.demo-content-cleared .ps-section-head > svg,
+.demo-content-cleared .ps-home-btn,
+.demo-content-cleared .pl-view,
+.demo-content-cleared .pl-topbar,
+.demo-content-cleared .pl-topbar-left,
+.demo-content-cleared .pl-page-lbl,
+.demo-content-cleared .pl-page-title,
+.demo-content-cleared .pl-container,
+.demo-content-cleared .pl-categories,
+.demo-content-cleared .pl-category,
+.demo-content-cleared .pl-category-head,
+.demo-content-cleared .pl-category-head-title,
+.demo-content-cleared .pl-category-head-title *,
+.demo-content-cleared .pl-category-add-btn,
+.demo-content-cleared .pl-category-add-btn *,
+.demo-content-cleared .pl-home-btn,
+.demo-content-cleared .pl-add-btn {
+  visibility: visible !important;
+}
+
+.demo-content-cleared .pl-add-btn * {
+  visibility: visible !important;
+}
+
+.demo-content-cleared .ps-sections::before,
+.demo-content-cleared .pl-categories::before {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--muted-2, #8291be);
+  font-size: 0.75rem;
+  font-weight: 600;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .ps-sections::before {
+  content: "N/A · Live project settings are not connected";
+}
+
+.demo-content-cleared .pl-categories::before {
+  content: "N/A · Live project library data is not connected";
+}
+
+.demo-content-cleared .pl-items {
+  display: none !important;
+}
+
+.demo-content-cleared .ps-section-body {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .ps-section-body > * {
+  display: none !important;
+}
+
+.demo-content-cleared .ps-section-body::before {
+  content: "N/A · Project settings are not connected to live configuration yet.";
+  display: block;
+  color: var(--muted-2, #8291be);
+  font-size: 0.75rem;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .pl-category::after {
+  content: "N/A · No connected library resources";
+  display: block;
+  padding: 14px 16px;
+  color: var(--muted-2, #8291be);
+  font-size: 0.6875rem;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.demo-content-cleared .card::before {
+  content: "N/A · No live module data connected";
+  position: relative;
+  order: 1;
+  z-index: 2;
+  inset: auto;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-top: 4px;
+  background: none;
+  color: var(--muted-2, #8291be);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none;
+}
+
+.demo-content-cleared .card:has(> .metric-row)::before {
+  content: none;
+}
+
+.demo-content-cleared .card button,
+.demo-content-cleared .card button * {
+  visibility: visible !important;
+}
+
+.demo-content-cleared .card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.demo-content-cleared > [role="status"] {
+  visibility: visible !important;
+}
+
+.demo-content-cleared .top-actions {
+  position: relative;
+  min-height: 24px;
+  visibility: visible !important;
+}
+
+.demo-content-cleared .top-actions::after {
+  content: "Sample values suppressed · live module data unavailable";
+  color: var(--muted-2, #8291be);
+  font-size: 0.6875rem;
+  visibility: visible;
+}

@@ -1,0 +1,51 @@
+/#/dashboard/sq-talent-portal
+
+question 1
+I can see this project covers the SAP expense approval workflow with 12 existing requirements. I understand you want to increase the threshold for Category B from the current £5K to £10K.
+
+**DISCOVER PHASE**
+
+Does this affect all cost centres or just specific ones?
+Answers
+All cost centres
+Specific cost centres (e.g., UK Finance only)
+
+question 2
+Should in-flight approvals under the old £5K threshold be grandfathered?
+Answers
+Yes, grandfather existing approvals
+No, re-evaluate all pending
+
+question 3
+**CLARIFY PHASE**
+
+Based on current workflow, changing this threshold also affects the delegation matrix — approvals over £7.5K currently route to the CFO. Should the £10K threshold trigger the same routing?
+Answers
+Yes, update delegation matrix to £10K
+No, keep delegation at £7.5K
+
+question 4
+**CHALLENGE PHASE**
+
+I see a conflict with REQ-034, which sets the audit trigger at £5K. If the approval threshold moves to £10K but the audit trigger stays at £5K, approvals between £5K and £10K will be auto-approved but still audited. Is that the intended behaviour?
+Answers
+Yes, intended (audit >£5K)
+No, move audit to £10K
+Flag as business risk
+
+question 5
+**DRAFT PHASE** ✅
+
+REQ-146: Update Category B Expense Approval Threshold to £10K
+
+**Acceptance Criteria (GWT):**
+1. Given Category B expense < £10K | When submitted | Then auto-approve
+2. Given Category B > £10K | When submitted | Then manager approval
+3. Given in-flight < £10K | When threshold updates | Then grandfather
+... (full draft)
+
+Flow complete! Ready for Jira sync.
+Answers
+Sync to Jira
+Review draft
+Start new flow

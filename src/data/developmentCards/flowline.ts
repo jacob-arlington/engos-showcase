@@ -1,0 +1,261 @@
+import type { ProjectCardSet } from '../../types';
+
+export const flowlineDevCards: ProjectCardSet = {
+  projectName: 'FlowLine',
+  sections: [
+    {
+      id: 'flowline-governance',
+      title: '🛡️ Governance & Gates',
+      cards: [
+        {
+          id: 'fp-gate-status',
+          title: 'Gate Status',
+          subtitle: 'FlowLine governance pipeline',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '92%', label: 'pass rate' },
+          description: '4 gates active. 1 story at gate 3 awaiting review.',
+          statusLine: 'Avg gate time: 3.8 min',
+          actions: [
+            { label: 'Gate Dashboard', icon: 'LayoutList', onClick: 'ghm-gates' },
+            { label: 'Override Log', icon: 'ScrollText', onClick: 'ghm-audit' },
+          ],
+        },
+        {
+          id: 'fp-policy-violations',
+          title: 'Policy Violations',
+          subtitle: 'FlowLine compliance',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '2', label: 'active violations' },
+          description: 'Console.log in production code, missing error boundaries.',
+          statusLine: '1 high · 1 medium',
+          actions: [
+            { label: 'Auto-Fix', icon: 'Wand2', onClick: 'gov-fix' },
+            { label: 'Review', icon: 'Eye', onClick: 'gov-review' },
+          ],
+        },
+        {
+          id: 'fp-confidence-score',
+          title: 'Confidence Score',
+          subtitle: 'FlowLine story quality',
+          icon: 'TrendingUp',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '89%', label: 'avg confidence' },
+          extraRows: [
+            { label: 'Traceability', value: '96%' },
+            { label: 'Test Coverage', value: '84%' },
+          ],
+          statusLine: '↑ 3% from last sprint',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'gov-reports' },
+            { label: 'Improve Stories', icon: 'Sparkles', onClick: 'gov-improve' },
+          ],
+        },
+      ],
+    },
+    // Developer tools section (added for Developer role)
+    {
+      id: 'dev-tools',
+      title: '🛠️ Developer Tools',
+      cards: [
+        {
+          id: 'dev-code-health',
+          title: 'Code Health',
+          subtitle: 'Static analysis & quality metrics',
+          icon: 'Wrench',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          description: 'Shows code quality, complexity, duplication, and lint issues.',
+          actions: [
+            { label: 'View Health', icon: 'BarChart2', onClick: 'dev-code-health' },
+          ],
+        },
+        {
+          id: 'dev-security',
+          title: 'Security Findings',
+          subtitle: 'Open CVEs and policy violations',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2', label: 'active issues' },
+          description: 'Shows current security alerts and policy violations.',
+          actions: [
+            { label: 'View Issues', icon: 'AlertTriangle', onClick: 'dev-security' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowline-agent-fleet',
+      title: '🤖 Agent Fleet',
+      cards: [
+        {
+          id: 'fp-agent-activity',
+          title: 'Agent Activity',
+          subtitle: 'FlowLine development agents',
+          icon: 'Bot',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '6', label: 'active agents' },
+          description: 'Code review, testing, documentation agents running.',
+          statusLine: 'All agents healthy',
+          actions: [
+            { label: 'Agent Dashboard', icon: 'Activity', onClick: 'fleet-sessions' },
+            { label: 'Configure', icon: 'Settings', onClick: 'fleet-policies' },
+          ],
+        },
+        {
+          id: 'fp-agent-performance',
+          title: 'Agent Performance',
+          subtitle: 'FlowLine agent metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '94%', label: 'success rate' },
+          extraRows: [
+            { label: 'Avg Response', value: '2.1s' },
+            { label: 'Error Rate', value: '1.2%' },
+          ],
+          statusLine: '↑ 2% from last week',
+          actions: [
+            { label: 'Performance Logs', icon: 'FileText', onClick: 'fleet-history' },
+            { label: 'Optimize', icon: 'Zap', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'fp-agent-queue',
+          title: 'Agent Queue',
+          subtitle: 'Pending tasks',
+          icon: 'Clock',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '3', label: 'queued tasks' },
+          description: 'Code review, test generation, documentation updates.',
+          statusLine: 'Avg wait: 45 min',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'fleet-sessions' },
+            { label: 'Prioritize', icon: 'ArrowUp', onClick: 'fleet-manage' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowline-code-delivery',
+      title: '💻 Code & Delivery',
+      cards: [
+        {
+          id: 'fp-code-quality',
+          title: 'Code Quality',
+          subtitle: 'FlowLine codebase health',
+          icon: 'Code',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '2.3' },
+            { label: 'Duplication', value: '4.2%' },
+          ],
+          statusLine: '↑ 1 grade from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'cdm-health' },
+            { label: 'Refactor', icon: 'Wrench', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'fp-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'FlowLine test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '87%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '92%' },
+            { label: 'Integration', value: '78%' },
+          ],
+          statusLine: 'Target: 90%',
+          actions: [
+            { label: 'Coverage Report', icon: 'PieChart', onClick: 'cdm-health' },
+            { label: 'Add Tests', icon: 'Plus', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'fp-deployment-status',
+          title: 'Deployment Status',
+          subtitle: 'FlowLine releases',
+          icon: 'Rocket',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'v2.1.4', label: 'live version' },
+          description: 'Last deployment: 2 hours ago. 3 features deployed.',
+          statusLine: 'All systems operational',
+          actions: [
+            { label: 'Deploy History', icon: 'History', onClick: 'cdm-trace' },
+            { label: 'Rollback', icon: 'Undo', onClick: 'cdm-trace' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowline-handoff-delivery',
+      title: '📋 Handoff & Delivery',
+      cards: [
+        {
+          id: 'fp-handoff-queue',
+          title: 'Handoff Queue',
+          subtitle: 'Stories ready for delivery',
+          icon: 'Package',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '5', label: 'ready for handoff' },
+          description: '3 features, 2 bug fixes completed and tested.',
+          statusLine: 'Avg handoff time: 1.2 days',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'hdm-signals' },
+            { label: 'Deliver', icon: 'Send', onClick: 'hdm-signals' },
+          ],
+        },
+        {
+          id: 'fp-delivery-metrics',
+          title: 'Delivery Metrics',
+          subtitle: 'FlowLine delivery performance',
+          icon: 'TrendingUp',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '96%', label: 'on-time delivery' },
+          extraRows: [
+            { label: 'Cycle Time', value: '4.2 days' },
+            { label: 'Throughput', value: '12 stories/week' },
+          ],
+          statusLine: '↑ 4% from last sprint',
+          actions: [
+            { label: 'Metrics Dashboard', icon: 'BarChart3', onClick: 'hdm-milestones' },
+            { label: 'Optimize', icon: 'Target', onClick: 'hdm-unblock' },
+          ],
+        },
+        {
+          id: 'fp-feedback-loop',
+          title: 'Feedback Loop',
+          subtitle: 'Post-delivery feedback',
+          icon: 'MessageCircle',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '4.8', label: 'avg rating' },
+          description: '12 feedback items collected. 2 requiring follow-up.',
+          statusLine: '↑ 0.3 from last month',
+          actions: [
+            { label: 'View Feedback', icon: 'Eye', onClick: 'hdm-signals' },
+            { label: 'Follow Up', icon: 'Reply', onClick: 'hdm-signals' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default flowlineDevCards;

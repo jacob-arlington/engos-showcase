@@ -1,0 +1,21 @@
+.test-review-empty{padding:28px 18px;color:var(--muted-2);line-height:1.55}
+.test-review-error{margin-bottom:12px;padding:10px 12px;border:1px solid rgba(245,96,111,.28);border-radius:10px;background:rgba(245,96,111,.08);color:#ff9aa5;font-size:.75rem}
+.test-review-list{display:flex;flex-direction:column;gap:11px}
+.test-review-card{padding:13px;border:1px solid rgba(124,145,192,.12);border-radius:14px;background:rgba(111,135,204,.035)}
+.test-review-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.test-review-card-head strong{display:block;color:#c8d4f0;font-size:.75rem;overflow-wrap:anywhere}
+.test-review-source,.test-review-note,.test-review-footnote{margin-top:5px;color:var(--muted-2);font-size:.625rem;line-height:1.45;overflow-wrap:anywhere}
+.test-review-counts{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px;color:#c8d4f0;font-size:.6875rem}
+.test-review-badge{flex:none;padding:4px 8px;border:1px solid rgba(124,145,192,.18);border-radius:99px;color:#c8d4f0;font-size:.625rem;text-transform:capitalize}
+.test-review-badge.approved{border-color:rgba(83,205,155,.3);color:#69d8aa}
+.test-review-badge.rejected,.test-review-badge.attention{border-color:rgba(245,173,83,.32);color:#f2bd70}
+.test-review-comment{display:flex;flex-direction:column;gap:6px;margin-top:11px;color:var(--muted-2);font-size:.6875rem}
+.test-review-comment small{font-size:.625rem}
+.test-review-comment textarea{min-height:58px;padding:8px 10px;border:1px solid rgba(124,145,192,.16);border-radius:9px;background:rgba(8,15,32,.4);color:inherit;font:inherit;line-height:1.45;resize:vertical}
+.test-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.test-review-actions button{min-height:32px}
+.test-review-footnote{padding:8px 2px}
+html[data-theme="light"] .test-review-card{background:rgba(90,110,190,.025);border-color:rgba(90,110,190,.12)}
+html[data-theme="light"] .test-review-card-head strong,html[data-theme="light"] .test-review-counts{color:#1a2240}
+html[data-theme="light"] .test-review-comment textarea{background:rgba(237,241,252,.62);border-color:rgba(90,110,190,.16)}
+@media(max-width:600px){.test-review-card-head{align-items:flex-start}.test-review-actions{flex-direction:column}.test-review-actions button{width:100%}}

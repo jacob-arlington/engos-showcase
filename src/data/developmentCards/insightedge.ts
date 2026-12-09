@@ -1,0 +1,263 @@
+import type { ProjectCardSet } from '../../types';
+
+export const insightedgeDevCards: ProjectCardSet = {
+  projectName: 'InsightEdge Engine',
+  sections: [
+    {
+      id: 'insightedge-governance',
+      title: '🛡️ Governance & Gates',
+      cards: [
+        {
+          id: 'se-gate-status',
+          title: 'Gate Status',
+          subtitle: 'InsightEdge governance pipeline',
+          icon: 'Shield',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: '89%', label: 'pass rate' },
+          description: '5 gates active. 3 stories at gate 2 awaiting review.',
+          statusLine: 'Avg gate time: 5.1 min',
+          actions: [
+            { label: 'Gate Dashboard', icon: 'LayoutList', onClick: 'ghm-gates' },
+            { label: 'Override Log', icon: 'ScrollText', onClick: 'ghm-audit' },
+          ],
+        },
+        {
+          id: 'se-policy-violations',
+          title: 'Policy Violations',
+          subtitle: 'InsightEdge compliance',
+          icon: 'AlertTriangle',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '6', label: 'active violations', color: 'var(--red)' },
+          description: 'Security vulnerabilities, data encryption issues, API rate limiting.',
+          statusLine: '3 critical · 2 high · 1 medium',
+          highlightBox: { text: '🚨 3 critical violations — immediate action required', color: 'red' },
+          actions: [
+            { label: 'Auto-Fix Critical', icon: 'Wand2', onClick: 'gov-fix' },
+            { label: 'Security Review', icon: 'Eye', onClick: 'gov-review' },
+          ],
+        },
+        {
+          id: 'se-confidence-score',
+          title: 'Confidence Score',
+          subtitle: 'InsightEdge story quality',
+          icon: 'TrendingUp',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '76%', label: 'avg confidence' },
+          extraRows: [
+            { label: 'Traceability', value: '82%' },
+            { label: 'Test Coverage', value: '71%' },
+          ],
+          statusLine: '↓ 8% from last sprint',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'gov-reports' },
+            { label: 'Improve Stories', icon: 'Sparkles', onClick: 'gov-improve' },
+          ],
+        },
+      ],
+    },
+    // Developer tools section (added for Developer role)
+    {
+      id: 'dev-tools',
+      title: '🛠️ Developer Tools',
+      cards: [
+        {
+          id: 'dev-code-health',
+          title: 'Code Health',
+          subtitle: 'Static analysis & quality metrics',
+          icon: 'Wrench',
+          iconColor: 'accent-green',
+          span: 4,
+          metric: { value: 'A-', label: 'grade' },
+          description: 'Shows code quality, complexity, duplication, and lint issues.',
+          actions: [
+            { label: 'View Health', icon: 'BarChart2', onClick: 'dev-code-health' },
+          ],
+        },
+        {
+          id: 'dev-security',
+          title: 'Security Findings',
+          subtitle: 'Open CVEs and policy violations',
+          icon: 'ShieldCheck',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '2', label: 'active issues' },
+          description: 'Shows current security alerts and policy violations.',
+          actions: [
+            { label: 'View Issues', icon: 'AlertTriangle', onClick: 'dev-security' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-agent-fleet',
+      title: '🤖 Agent Fleet',
+      cards: [
+        {
+          id: 'se-agent-activity',
+          title: 'Agent Activity',
+          subtitle: 'InsightEdge development agents',
+          icon: 'Bot',
+          iconColor: 'accent-purple',
+          span: 4,
+          metric: { value: '8', label: 'active agents' },
+          description: 'Security scanning, performance monitoring, data validation agents.',
+          statusLine: '2 agents degraded',
+          actions: [
+            { label: 'Agent Dashboard', icon: 'Activity', onClick: 'fleet-sessions' },
+            { label: 'Restart Agents', icon: 'RefreshCw', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'se-agent-performance',
+          title: 'Agent Performance',
+          subtitle: 'InsightEdge agent metrics',
+          icon: 'Gauge',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '82%', label: 'success rate' },
+          extraRows: [
+            { label: 'Avg Response', value: '3.4s' },
+            { label: 'Error Rate', value: '4.1%' },
+          ],
+          statusLine: '↓ 5% from last week',
+          actions: [
+            { label: 'Performance Logs', icon: 'FileText', onClick: 'fleet-history' },
+            { label: 'Debug Issues', icon: 'Bug', onClick: 'fleet-manage' },
+          ],
+        },
+        {
+          id: 'se-agent-queue',
+          title: 'Agent Queue',
+          subtitle: 'Pending tasks',
+          icon: 'Clock',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '12', label: 'queued tasks', color: 'var(--red)' },
+          description: 'Security scans, performance tests, data migrations.',
+          statusLine: 'Avg wait: 2.1 hours',
+          highlightBox: { text: '⚠ High queue — scale agents up', color: 'red' },
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'fleet-sessions' },
+            { label: 'Scale Up', icon: 'Plus', onClick: 'fleet-manage' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-code-delivery',
+      title: '💻 Code & Delivery',
+      cards: [
+        {
+          id: 'se-code-quality',
+          title: 'Code Quality',
+          subtitle: 'InsightEdge codebase health',
+          icon: 'Code',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: 'C+', label: 'grade' },
+          extraRows: [
+            { label: 'Complexity', value: '3.8' },
+            { label: 'Duplication', value: '12.4%' },
+          ],
+          statusLine: '↓ 2 grades from last month',
+          actions: [
+            { label: 'Quality Report', icon: 'BarChart3', onClick: 'cdm-health' },
+            { label: 'Refactor Urgent', icon: 'Wrench', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'se-test-coverage',
+          title: 'Test Coverage',
+          subtitle: 'InsightEdge test metrics',
+          icon: 'TestTube',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '68%', label: 'coverage' },
+          extraRows: [
+            { label: 'Unit Tests', value: '74%' },
+            { label: 'Integration', value: '52%' },
+          ],
+          statusLine: 'Target: 85% — 17% below',
+          actions: [
+            { label: 'Coverage Report', icon: 'PieChart', onClick: 'cdm-health' },
+            { label: 'Add Tests', icon: 'Plus', onClick: 'cdm-fix' },
+          ],
+        },
+        {
+          id: 'se-deployment-status',
+          title: 'Deployment Status',
+          subtitle: 'InsightEdge releases',
+          icon: 'Rocket',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: 'v1.8.2', label: 'live version' },
+          description: 'Last deployment: 1 day ago. 2 hotfixes deployed.',
+          statusLine: 'Performance degradation detected',
+          actions: [
+            { label: 'Deploy History', icon: 'History', onClick: 'cdm-trace' },
+            { label: 'Monitor', icon: 'Activity', onClick: 'cdm-health' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'insightedge-handoff-delivery',
+      title: '📋 Handoff & Delivery',
+      cards: [
+        {
+          id: 'se-handoff-queue',
+          title: 'Handoff Queue',
+          subtitle: 'Stories ready for delivery',
+          icon: 'Package',
+          iconColor: 'accent-blue',
+          span: 4,
+          metric: { value: '7', label: 'ready for handoff' },
+          description: '4 features, 3 bug fixes completed and tested.',
+          statusLine: 'Avg handoff time: 2.8 days',
+          actions: [
+            { label: 'View Queue', icon: 'List', onClick: 'hdm-signals' },
+            { label: 'Deliver', icon: 'Send', onClick: 'hdm-signals' },
+          ],
+        },
+        {
+          id: 'se-delivery-metrics',
+          title: 'Delivery Metrics',
+          subtitle: 'InsightEdge delivery performance',
+          icon: 'TrendingUp',
+          iconColor: 'accent-yellow',
+          span: 4,
+          metric: { value: '78%', label: 'on-time delivery' },
+          extraRows: [
+            { label: 'Cycle Time', value: '8.4 days' },
+            { label: 'Throughput', value: '6 stories/week' },
+          ],
+          statusLine: '↓ 12% from last sprint',
+          actions: [
+            { label: 'Metrics Dashboard', icon: 'BarChart3', onClick: 'hdm-milestones' },
+            { label: 'Process Review', icon: 'Search', onClick: 'hdm-milestones' },
+          ],
+        },
+        {
+          id: 'se-feedback-loop',
+          title: 'Feedback Loop',
+          subtitle: 'Post-delivery feedback',
+          icon: 'MessageCircle',
+          iconColor: 'accent-red',
+          span: 4,
+          metric: { value: '3.2', label: 'avg rating' },
+          description: '8 feedback items collected. 5 requiring immediate fixes.',
+          statusLine: '↓ 0.8 from last month',
+          actions: [
+            { label: 'View Feedback', icon: 'Eye', onClick: 'hdm-signals' },
+            { label: 'Urgent Fixes', icon: 'AlertTriangle', onClick: 'hdm-signals' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default insightedgeDevCards;

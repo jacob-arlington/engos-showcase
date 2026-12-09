@@ -1,0 +1,81 @@
+.sprint-release-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.sprint-release-field {
+  display: grid;
+  gap: 7px;
+  flex: 1 1 210px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.sprint-release-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(111, 135, 204, .2);
+  border-radius: 12px;
+  background: #0a1228;
+  color: #dde8ff;
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.sprint-release-field select:focus-visible {
+  outline: 2px solid #6f92ff;
+  outline-offset: 2px;
+}
+
+.sprint-release-field option { background: #0a1228; color: #dde8ff; }
+.sprint-release-field select:disabled { opacity: .5; cursor: not-allowed; }
+
+html[data-theme="light"] .sprint-release-field select {
+  background: #f5f7ff;
+  border-color: rgba(90, 110, 190, .2);
+  color: #1a2240;
+}
+
+html[data-theme="light"] .sprint-release-field option { background: #fff; color: #1a2240; }
+
+@supports (appearance: base-select) {
+  .sprint-release-field select,
+  .sprint-release-field select::picker(select) { appearance: base-select; }
+
+  .sprint-release-field select::picker(select) {
+    margin-top: 6px;
+    padding: 5px;
+    border: 1px solid rgba(111, 135, 204, .2);
+    border-radius: 12px;
+    background: #080f24;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .55);
+  }
+
+  .sprint-release-field option {
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: #b8c8e8;
+  }
+
+  .sprint-release-field option:hover,
+  .sprint-release-field option:focus { background: rgba(111, 146, 255, .12); color: #dde8ff; }
+
+  html[data-theme="light"] .sprint-release-field select::picker(select) {
+    background: #fff;
+    border-color: rgba(90, 110, 190, .18);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .1);
+  }
+
+  html[data-theme="light"] .sprint-release-field option { background: transparent; color: #2a3a6a; }
+  html[data-theme="light"] .sprint-release-field option:hover,
+  html[data-theme="light"] .sprint-release-field option:focus { background: rgba(79, 121, 234, .08); color: #1a2240; }
+}
